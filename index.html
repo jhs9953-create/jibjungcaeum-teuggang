@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>경구중학교 방학 중 집중채움 특강 신청</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.supabase.co; base-uri 'self'; form-action 'self'">
+<style>
+  :root{--bg:#f4f7fb;--card:#fff;--text:#17233b;--muted:#64748b;--line:#dbe4f0;--blue:#2563eb;--blue-dark:#1d4ed8;--green:#15803d;--amber:#b45309;--red:#dc2626;--soft:#eaf1fe}
+  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic",sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+  header{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;padding:28px 18px 22px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px} header .wrap{padding:0}
+  h1{margin:0 0 6px;font-size:clamp(24px,4vw,36px);letter-spacing:-.02em} header p{margin:4px 0;color:#dbeafe}
+  .badge{display:inline-block;padding:3px 10px;border-radius:999px;background:#facc15;color:#713f12;font-weight:700;font-size:13px;vertical-align:middle;margin-left:8px}
+  .badge.live{background:#bbf7d0;color:#14532d}
+  main{padding:18px 0 48px} .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 2px 10px rgba(15,23,42,.04)}
+  h2{margin:0 0 12px;font-size:20px} h3{margin:18px 0 8px;font-size:16px}
+  .notice{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:12px 14px;margin:12px 0}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tabs button,.filter button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;color:var(--text)}
+  .tabs button.active,.filter button.active{background:var(--blue);border-color:var(--blue);color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  label{display:block;font-weight:700;font-size:14px;margin-bottom:5px} input,select,textarea{width:100%;padding:11px 12px;border:1px solid #b6c4d8;border-radius:10px;font-size:16px;background:#fff;color:var(--text);font-family:inherit} textarea{resize:vertical;line-height:1.55}
+  .btn{border:0;border-radius:10px;padding:11px 18px;background:var(--blue);color:#fff;font-weight:800;cursor:pointer;font-size:15px}.btn:hover{background:var(--blue-dark)}
+  .btn.secondary{background:#e2e8f0;color:var(--text)} .btn.danger{background:var(--red)} .btn.small{padding:7px 12px;font-size:14px} .btn:disabled{background:#94a3b8;cursor:not-allowed}
+  .filter{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+  .courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+  .time-section{grid-column:1/-1;border-radius:12px;padding:12px 16px;font-size:19px;font-weight:900;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .time-section.time-a{background:#dbeafe;color:#1e3a8a;border:2px solid #2563eb}
+  .time-section.time-b{background:#ffedd5;color:#7c2d12;border:2px solid #ea580c;margin-top:10px}
+  .course{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;display:flex;flex-direction:column;gap:7px}
+  .course.time-a{border-top:7px solid #2563eb;background:#eff6ff}
+  .course.time-b{border-top:7px solid #ea580c;background:#fff7ed}
+  .course.time-b .btn{background:#ea580c}.course.time-b .btn:hover{background:#c2410c}.course.time-b .btn:disabled{background:#94a3b8}
+  .time-badge{align-self:flex-start;border-radius:999px;padding:3px 11px;font-weight:900;font-size:14px;color:#fff}
+  .time-a .time-badge{background:#2563eb}.time-b .time-badge{background:#ea580c}
+  .course h3{margin:0;font-size:19px}.meta{color:var(--muted);font-size:14px}.seat{font-weight:800}.seat.ok{color:var(--green)}.seat.wait{color:var(--amber)}.seat.full{color:var(--red)}
+  .course .btn{margin-top:auto;width:100%}
+  .msg{display:none;border-radius:12px;padding:12px 14px;margin:12px 0;font-weight:700}.msg.show{display:block}.msg.ok{background:#dcfce7;color:#14532d}.msg.err{background:#fee2e2;color:#7f1d1d}.msg.info{background:var(--soft);color:#1e3a8a}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>*{flex:1 1 180px}.row .btn{flex:0 0 auto}
+  table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}th{background:#f8fafc}
+  .table-wrap{overflow-x:auto}.muted{color:var(--muted)}.hidden{display:none!important}.status-confirmed{color:var(--green);font-weight:800}.status-waitlist{color:var(--amber);font-weight:800}.status-cancelled_closed{color:var(--red);font-weight:900}
+  .phase-banner{background:#eef2ff;border:2px solid #6366f1;border-radius:12px;padding:13px 15px;margin:12px 0}
+  .phase-banner strong{font-size:17px}.phase-banner .phase-detail{display:block;margin-top:4px;color:#3730a3}
+  .course.closed{opacity:.72;background:#f1f5f9!important;border-top:7px solid #64748b}
+  .course .course-state{display:inline-block;border-radius:999px;padding:3px 11px;font-weight:900;font-size:14px;background:#e2e8f0;color:#334155}
+  .course .course-state.open{background:#dcfce7;color:#14532d}.course .course-state.closed{background:#fee2e2;color:#7f1d1d}
+  .btn-reason{font-size:13px;color:var(--muted);font-weight:700}
+  .criterion-ok{color:var(--green);font-weight:900}.criterion-close{color:var(--red);font-weight:900}.criterion-warn{color:var(--amber);font-weight:900}
+  .my-item{border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}.my-item .row{margin-top:10px}
+  .my-item.closed-item{border:2px solid #fca5a5;background:#fef2f2}
+  .syllabus{border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px;font-size:14px}
+  .syllabus h4{margin:10px 0 3px;font-size:14px}.syllabus h4:first-child{margin-top:0}
+  .syllabus p{margin:0;white-space:pre-wrap;word-break:break-word}
+  footer{color:var(--muted);font-size:13px;padding:0 0 30px}
+  @media(max-width:640px){.panel{padding:14px}.courses{grid-template-columns:1fr}.tabs button{flex:1}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>방학 중 집중채움 특강 신청<span id="modeBadge" class="badge">확인 중</span></h1>
+    <p>경구중학교 · 1~3학년 · 국어·영어·수학·역사·과학</p>
+    <p>운영 기간 2027.2.15(월)~2.24(수) · 신청하면 기간 전체 수강입니다.</p>
+    <p>A타임 09:00~10:40 · B타임 10:50~12:30</p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="notice">
+    <strong>1차 신청 2026.12.31(목)~2027.1.15(금)</strong> · 한 학생 최대 2과목 · 강좌마다 정원 6명, 대기 2명<br>
+    <strong>폐강 기준: 확정 인원 3명 이상 개설, 2명 이하 폐강</strong> (합반 등 예외는 교사가 개설 확정할 수 있습니다.)<br>
+    2027.1.16~1.17 개설·폐강 확정 · <strong>1.18~1.20 폐강 학생 조정기간</strong> · 1.21 최종 확정<br>
+    개설 확정된 강좌는 조정기간 취소로 3명 미만이 돼도 다시 폐강하지 않습니다. 장소와 담당교사는 추후 안내합니다.
+    <span id="demoNotice" class="hidden"><br><strong>데모 모드:</strong> 신청 내용은 이 브라우저 안에서만 동작하고 새로고침하면 초기화됩니다.</span>
+  </div>
+  <div id="phaseBanner" class="phase-banner" role="status"></div>
+  <div class="panel hidden" id="demoPhasePanel">
+    <h2>데모 전용 단계 선택</h2>
+    <p class="muted">실제 날짜와 무관하게 단계를 바꿔 눌러볼 수 있습니다. 운영 모드에서는 이 선택이 보이지 않고 실제 날짜로 동작합니다.</p>
+    <div class="row">
+      <div><label for="demoPhase">현재 단계</label>
+        <select id="demoPhase">
+          <option value="apply">1차 신청기간</option>
+          <option value="decision">확정 작업기간 (교사 개설·폐강 확정)</option>
+          <option value="adjustment">조정기간 (폐강 학생만)</option>
+          <option value="final">최종 확정</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <div id="message" class="msg" role="status" aria-live="polite"></div>
+
+  <nav class="tabs" aria-label="메뉴">
+    <button type="button" data-tab="apply" class="active">강좌 신청</button>
+    <button type="button" data-tab="mine">내 신청 조회·수정·취소</button>
+    <button type="button" data-tab="teacher">교사 관리자</button>
+  </nav>
+
+  <section id="tab-apply">
+    <div class="panel">
+      <h2>1. 학생 정보 입력</h2>
+      <p class="muted">학년·반·번호·이름과 본인확인 비밀번호만 받습니다. 전화번호는 받지 않습니다. 비밀번호는 숫자 4자리 이상으로 정하고, 조회·수정·취소할 때 같은 비밀번호를 입력하세요. 잊어버리면 담임선생님께 말씀해 주세요.</p>
+      <div class="grid">
+        <div><label for="grade">학년</label><select id="grade"><option value="1">1학년</option><option value="2">2학년</option><option value="3">3학년</option></select></div>
+        <div><label for="classNo">반</label><input id="classNo" type="number" min="1" max="30" inputmode="numeric" autocomplete="off"></div>
+        <div><label for="studentNo">번호</label><input id="studentNo" type="number" min="1" max="50" inputmode="numeric" autocomplete="off"></div>
+        <div><label for="studentName">이름</label><input id="studentName" type="text" autocomplete="off"></div>
+        <div><label for="studentPassword">본인확인 비밀번호 (숫자 4자리 이상)</label><input id="studentPassword" type="password" inputmode="numeric" autocomplete="off"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>2. 강좌 선택</h2>
+      <p class="muted" id="ownGradeNote">자기 학년 개설반만 표시됩니다. 같은 과목과 같은 타임은 중복 신청할 수 없습니다.</p>
+      <div id="courseGrid" class="courses">강좌를 불러오는 중입니다.</div>
+    </div>
+  </section>
+
+  <section id="tab-mine" class="hidden">
+    <div class="panel">
+      <h2>내 신청 조회·수정·취소</h2>
+      <p class="muted">신청 탭의 학생 정보와 신청할 때 정한 본인확인 비밀번호를 입력한 뒤 조회하세요. 1차 신청기간에는 자유롭게 수정·취소할 수 있고, 조정기간(2027.1.18~1.20)에는 폐강 강좌를 신청했던 학생만 다른 개설 강좌로 변경·추가 신청하거나 남은 신청까지 취소할 수 있습니다.</p>
+      <button type="button" class="btn" id="lookupBtn">내 신청 조회</button>
+      <div id="myList" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <section id="tab-teacher" class="hidden">
+    <div class="panel" id="teacherAuthPanel">
+      <h2>교사 로그인</h2>
+      <p class="muted">승인된 교사만 신청 명단을 볼 수 있습니다. 처음 가입한 교사는 관리자 승인 전까지 명단을 볼 수 없습니다. 비밀번호는 이 사이트용으로 새로 정하세요.</p>
+      <div class="grid">
+        <div><label for="teacherEmail">교사 이메일</label><input id="teacherEmail" type="email" autocomplete="username"></div>
+        <div><label for="teacherPassword">비밀번호 (10자 이상)</label><input id="teacherPassword" type="password" autocomplete="current-password"></div>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <button type="button" class="btn" id="teacherLoginBtn">로그인</button>
+        <button type="button" class="btn secondary" id="teacherSignupBtn">교사 가입 신청</button>
+        <button type="button" class="btn secondary hidden" id="demoTeacherBtn">데모 교사 화면 열기</button>
+      </div>
+    </div>
+
+    <div class="panel hidden" id="teacherPendingPanel">
+      <h2>승인 대기 중</h2>
+      <p>가입 신청이 접수됐습니다. 관리자가 승인하면 명단을 볼 수 있습니다.</p>
+      <div class="row">
+        <button type="button" class="btn" id="teacherRecheckBtn">승인 여부 다시 확인</button>
+        <button type="button" class="btn secondary" id="teacherLogoutBtn1">로그아웃</button>
+      </div>
+    </div>
+
+    <div class="hidden" id="teacherMainPanel">
+      <div class="panel">
+        <h2>교사 관리자</h2>
+        <p id="teacherInfo" class="muted"></p>
+        <div class="row">
+          <button type="button" class="btn secondary" id="teacherRefreshBtn">명단 새로고침</button>
+          <button type="button" class="btn" id="csvBtn">전체 명단 CSV 내려받기</button>
+          <button type="button" class="btn secondary" id="teacherLogoutBtn2">로그아웃</button>
+        </div>
+        <p id="teacherStats" style="font-weight:800"></p>
+      </div>
+
+      <div class="panel">
+        <h2>개설·폐강 확정</h2>
+        <p class="muted">폐강 기준은 확정 인원 <strong>3명 이상 개설, 2명 이하 폐강</strong>입니다. 확정 작업기간(2027.1.16~1.17)에 강좌마다 개설 확정 또는 폐강을 눌러 주세요. 합반 등 예외로 기준 미달 강좌를 개설 확정할 수도 있으며, 그 경우 경고가 표시됩니다. 폐강하면 그 강좌 신청은 ‘폐강으로 취소’로 남고 해당 학생에게 조정기간 조정권이 생깁니다. 개설 확정된 강좌는 조정기간 취소로 3명 미만이 돼도 다시 폐강하지 않습니다.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>강좌</th><th>확정/대기</th><th>기준</th><th>상태</th><th>확정</th></tr></thead>
+          <tbody id="teacherCourseBody"></tbody>
+        </table></div>
+      </div>
+
+      <div class="panel">
+        <h2>장소·담당교사·강의계획서 입력</h2>
+        <div class="grid">
+          <div><label for="editCourse">강좌</label><select id="editCourse"></select></div>
+          <div><label for="editPlace">장소</label><input id="editPlace" type="text"></div>
+          <div><label for="editTeacher">담당교사</label><input id="editTeacher" type="text"></div>
+        </div>
+        <div style="display:grid;gap:12px;margin-top:12px">
+          <div><label for="editSyllabusGoal">강의 목표</label><textarea id="editSyllabusGoal" rows="3" maxlength="2000" placeholder="이 강좌에서 무엇을 익히는지 적어 주세요."></textarea></div>
+          <div><label for="editSyllabusDaily">일자별 강의 내용 (2.15~2.24 운영일)</label><textarea id="editSyllabusDaily" rows="7" maxlength="4000" placeholder="예: 2.15(월) ...&#10;2.16(화) ..."></textarea></div>
+          <div><label for="editSyllabusMaterials">교재·준비물</label><textarea id="editSyllabusMaterials" rows="3" maxlength="2000"></textarea></div>
+          <div><label for="editSyllabusAssignment">과제·평가</label><textarea id="editSyllabusAssignment" rows="3" maxlength="2000"></textarea></div>
+          <div><label for="editSyllabusMessage">학생에게 전할 말</label><textarea id="editSyllabusMessage" rows="3" maxlength="2000"></textarea></div>
+        </div>
+        <button type="button" class="btn" id="saveCourseBtn" style="margin-top:14px">저장</button>
+      </div>
+
+      <div class="panel">
+        <h2>강좌별 신청 명단</h2>
+        <div class="row">
+          <div><label for="teacherCourseFilter">강좌 보기</label><select id="teacherCourseFilter"><option value="">전체 강좌</option></select></div>
+        </div>
+        <div class="table-wrap" style="margin-top:12px"><table>
+          <thead><tr><th>강좌</th><th>학생</th><th>상태</th><th>신청 시각</th><th>관리</th></tr></thead>
+          <tbody id="teacherTableBody"></tbody>
+        </table></div>
+      </div>
+
+      <div class="panel hidden" id="adminPanel">
+        <h2>교사 승인</h2>
+        <p id="pendingCount" style="font-weight:800"></p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>이메일</th><th>상태</th><th>가입 시각</th><th>관리</th></tr></thead>
+          <tbody id="teacherApprovalBody"></tbody>
+        </table></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap">경구중학교 방학 중 집중채움 특강 신청 · 수집 정보는 학년·반·번호·이름과 본인확인 비밀번호 해시뿐입니다.</footer>
+
+<script src="config.js"></script>
+<script>
+"use strict";
+const SUBJECTS = [["국어","kor"],["영어","eng"],["수학","math"],["역사","hist"],["과학","sci"]];
+const PERIOD_START = new Date("2026-12-31T00:00:00+09:00");
+const PERIOD_END = new Date("2027-01-15T23:59:59+09:00");
+const DECISION_END = new Date("2027-01-17T23:59:59+09:00");
+const ADJUST_START = new Date("2027-01-18T00:00:00+09:00");
+const ADJUST_END = new Date("2027-01-20T23:59:59+09:00");
+const MIN_OPEN = 3;
+const TIME_LABEL = {A:"A타임 09:00~10:40", B:"B타임 10:50~12:30"};
+const PHASE_LABEL = {before:"신청 시작 전",apply:"1차 신청기간",decision:"개설·폐강 확정 작업기간",adjustment:"폐강 학생 조정기간",final:"최종 확정"};
+
+function phaseAt(now){
+  const t=(now||new Date()).getTime();
+  if(t<PERIOD_START.getTime())return "before";
+  if(t<=PERIOD_END.getTime())return "apply";
+  if(t<=DECISION_END.getTime())return "decision";
+  if(t<=ADJUST_END.getTime())return "adjustment";
+  return "final";
+}
+function resolvePhase(state,now){return (state&&state.phase)||phaseAt(now);}
+function setDemoPhase(state,phase){
+  if(!PHASE_LABEL[phase])throw new Error("알 수 없는 단계입니다.");
+  state.phase=phase; return phase;
+}
+function makeCourses(){
+  const courses=[];
+  for(const [subject,code] of SUBJECTS) for(let grade=1;grade<=3;grade++) for(const slot of ["A","B"]){
+    courses.push({id:code+"-"+grade+"-"+slot.toLowerCase(),subject,grade,time_slot:slot,capacity:6,waitlist_capacity:2,place:"추후 안내",teacher:"추후 입력",syllabus_goal:"",syllabus_daily:"",syllabus_materials:"",syllabus_assignment:"",syllabus_message:"",course_status:"pending",confirmed_count:0,waitlist_count:0,cancelled_closed_count:0});
+  }
+  return courses.sort((a,b)=>a.grade-b.grade||a.time_slot.localeCompare(b.time_slot)||SUBJECTS.findIndex(s=>s[0]===a.subject)-SUBJECTS.findIndex(s=>s[0]===b.subject));
+}
+function demoHash(text){let h=5381;for(let i=0;i<text.length;i++)h=((h<<5)+h+text.charCodeAt(i))>>>0;return "demo$"+h.toString(16);}
+function createDemoState(){return {courses:makeCourses(),applications:[],adjustmentRights:[],nextId:1,seq:0,phase:null,teachers:[{user_id:"demo-admin",email:"jhs9953@gmail.com",approved:true,is_admin:true,created_at:new Date().toISOString()}]};}
+function isActive(a){return a.status==="confirmed"||a.status==="waitlist";}
+function studentKey(s){return [s.grade,s.class_no,s.student_no,s.student_name].join("|");}
+function hasAdjustmentRight(state,s){
+  return (state.adjustmentRights||[]).includes(studentKey(s))
+    ||state.applications.some(a=>sameStudent(a,s)&&a.status==="cancelled_closed");
+}
+function assertStudentPhase(state,s,now){
+  const phase=resolvePhase(state,now);
+  if(phase==="apply")return phase;
+  if(phase==="adjustment"){
+    if(hasAdjustmentRight(state,s))return phase;
+    throw new Error("조정기간에는 폐강 강좌를 신청했던 학생만 신청·변경·취소할 수 있습니다.");
+  }
+  if(phase==="before")throw new Error("아직 신청기간이 아닙니다. 1차 신청은 2026.12.31(목)부터입니다.");
+  if(phase==="decision")throw new Error("개설·폐강 확정 작업기간(2027.1.16~1.17)에는 조회만 가능합니다.");
+  throw new Error("최종 확정(2027.1.21 이후)되어 학생 신청·변경·취소는 마감됐습니다. 조회만 가능합니다.");
+}
+function assertPeriod(now){ // 이전 호출 호환용: 1차 신청기간만 허용
+  if(phaseAt(now)!=="apply")throw new Error("신청기간이 아닙니다. 신청기간은 2026.12.31(목)~2027.1.15(금)입니다.");
+}
+function validateStudent(s){
+  const name=String(s.student_name||"").trim();
+  if(![1,2,3].includes(Number(s.grade))) throw new Error("학년은 1~3학년 중에서 선택해 주세요.");
+  if(!(Number(s.class_no)>=1&&Number(s.class_no)<=30)) throw new Error("반을 올바르게 입력해 주세요.");
+  if(!(Number(s.student_no)>=1&&Number(s.student_no)<=50)) throw new Error("번호를 올바르게 입력해 주세요.");
+  if(!name||name.length>30) throw new Error("이름을 입력해 주세요.");
+  if(!/^[0-9]{4,20}$/.test(String(s.password||""))) throw new Error("본인확인 비밀번호는 숫자 4자리 이상으로 입력해 주세요.");
+  return {grade:Number(s.grade),class_no:Number(s.class_no),student_no:Number(s.student_no),student_name:name,password:String(s.password)};
+}
+function sameStudent(a,s){return a.grade===s.grade&&a.class_no===s.class_no&&a.student_no===s.student_no&&a.student_name===s.student_name;}
+function verifyDemoPassword(state,s){
+  const mine=state.applications.filter(a=>sameStudent(a,s));
+  if(mine.some(a=>a.password_hash!==demoHash(s.password))) throw new Error("학년·반·번호·이름 또는 본인확인 비밀번호가 맞지 않습니다.");
+  return mine;
+}
+function courseCounts(state,courseId){
+  return {confirmed:state.applications.filter(a=>a.course_id===courseId&&a.status==="confirmed").length,
+          waitlist:state.applications.filter(a=>a.course_id===courseId&&a.status==="waitlist").length,
+          cancelled_closed:state.applications.filter(a=>a.course_id===courseId&&a.status==="cancelled_closed").length};
+}
+function refreshDemoCounts(state){for(const c of state.courses){const n=courseCounts(state,c.id);c.confirmed_count=n.confirmed;c.waitlist_count=n.waitlist;c.cancelled_closed_count=n.cancelled_closed;}}
+function promoteDemo(state,courseId){
+  const course=state.courses.find(c=>c.id===courseId);
+  if(!course||course.course_status==="closed")return;
+  while(courseCounts(state,courseId).confirmed<6){
+    const next=state.applications.filter(a=>a.course_id===courseId&&a.status==="waitlist").sort((a,b)=>a.seq-b.seq)[0];
+    if(!next)break; next.status="confirmed";
+  }
+}
+function checkDuplicates(state,s,course,excludeId){
+  const mine=state.applications.filter(a=>sameStudent(a,s)&&isActive(a)&&a.id!==excludeId);
+  if(mine.some(a=>{const c=state.courses.find(x=>x.id===a.course_id);return c&&c.subject===course.subject;})) throw new Error("같은 과목은 중복 신청할 수 없습니다.");
+  if(mine.some(a=>{const c=state.courses.find(x=>x.id===a.course_id);return c&&c.time_slot===course.time_slot;})) throw new Error("같은 타임에는 한 과목만 신청할 수 있습니다.");
+}
+function assertTargetCourse(course,phase){
+  if(course.course_status==="closed")throw new Error("폐강된 강좌는 신청할 수 없습니다.");
+  if(phase==="adjustment"&&course.course_status!=="open")throw new Error("조정기간에는 개설 확정된 강좌만 신청할 수 있습니다.");
+}
+function applyDemo(state,rawStudent,courseId,now){
+  const s=validateStudent(rawStudent); verifyDemoPassword(state,s);
+  const phase=assertStudentPhase(state,s,now);
+  const course=state.courses.find(c=>c.id===courseId); if(!course)throw new Error("강좌를 찾을 수 없습니다.");
+  if(course.grade!==s.grade)throw new Error("본인 학년의 강좌만 신청할 수 있습니다.");
+  assertTargetCourse(course,phase);
+  if(state.applications.filter(a=>sameStudent(a,s)&&isActive(a)).length>=2)throw new Error("한 학생은 최대 2과목까지 신청할 수 있습니다.");
+  checkDuplicates(state,s,course,null);
+  const n=courseCounts(state,courseId); let status;
+  if(n.confirmed<6)status="confirmed"; else if(n.waitlist<2)status="waitlist"; else throw new Error("정원과 대기가 모두 마감된 강좌입니다.");
+  const app={id:"demo-"+(state.nextId++),course_id:courseId,grade:s.grade,class_no:s.class_no,student_no:s.student_no,student_name:s.student_name,password_hash:demoHash(s.password),status,seq:++state.seq,created_at:(now||new Date()).toISOString()};
+  state.applications.push(app); refreshDemoCounts(state);
+  return {id:app.id,status,waitlist_position:status==="waitlist"?n.waitlist+1:null};
+}
+function myDemo(state,rawStudent){
+  const s=validateStudent(rawStudent); const mine=verifyDemoPassword(state,s);
+  const right=hasAdjustmentRight(state,s);
+  return mine.map(a=>{const c=state.courses.find(x=>x.id===a.course_id);
+    const wait=state.applications.filter(x=>x.course_id===a.course_id&&x.status==="waitlist").sort((x,y)=>x.seq-y.seq);
+    return {id:a.id,course_id:a.course_id,subject:c.subject,grade:c.grade,time_slot:c.time_slot,place:c.place,teacher:c.teacher,course_status:c.course_status,status:a.status,adjustment_right:right,waitlist_position:a.status==="waitlist"?wait.findIndex(x=>x.id===a.id)+1:null,created_at:a.created_at};})
+    .sort((a,b)=>a.time_slot.localeCompare(b.time_slot));
+}
+function cancelDemo(state,rawStudent,applicationId,now){
+  const s=validateStudent(rawStudent); verifyDemoPassword(state,s);
+  assertStudentPhase(state,s,now);
+  const idx=state.applications.findIndex(a=>a.id===applicationId&&sameStudent(a,s));
+  if(idx<0)throw new Error("취소할 신청을 찾을 수 없습니다.");
+  if(state.applications[idx].status==="cancelled_closed")throw new Error("폐강으로 이미 취소된 신청입니다. 다른 개설 강좌로 변경하거나 남은 신청을 취소해 주세요.");
+  const removed=state.applications.splice(idx,1)[0];
+  if(removed.status==="confirmed")promoteDemo(state,removed.course_id);
+  refreshDemoCounts(state); return {ok:true};
+}
+function changeDemo(state,rawStudent,applicationId,newCourseId,now){
+  const s=validateStudent(rawStudent); verifyDemoPassword(state,s);
+  const phase=assertStudentPhase(state,s,now);
+  const app=state.applications.find(a=>a.id===applicationId&&sameStudent(a,s));
+  if(!app)throw new Error("변경할 신청을 찾을 수 없습니다.");
+  if(app.course_id===newCourseId&&isActive(app))throw new Error("이미 신청한 강좌입니다.");
+  const course=state.courses.find(c=>c.id===newCourseId); if(!course)throw new Error("변경할 강좌를 찾을 수 없습니다.");
+  if(course.grade!==s.grade)throw new Error("본인 학년의 강좌만 신청할 수 있습니다.");
+  assertTargetCourse(course,phase);
+  if(app.status==="cancelled_closed"&&state.applications.filter(a=>sameStudent(a,s)&&isActive(a)).length>=2)
+    throw new Error("한 학생은 최대 2과목까지 신청할 수 있습니다.");
+  checkDuplicates(state,s,course,app.id);
+  const n=courseCounts(state,newCourseId); let status;
+  if(n.confirmed<6)status="confirmed"; else if(n.waitlist<2)status="waitlist";
+  else throw new Error("정원과 대기가 모두 마감된 강좌입니다. 기존 신청은 그대로 유지됩니다.");
+  const oldCourseId=app.course_id, oldStatus=app.status;
+  app.course_id=newCourseId; app.status=status; app.seq=++state.seq; app.created_at=(now||new Date()).toISOString();
+  if(oldStatus==="confirmed")promoteDemo(state,oldCourseId);
+  refreshDemoCounts(state);
+  return {id:app.id,status,waitlist_position:status==="waitlist"?n.waitlist+1:null};
+}
+function teacherSetCourseStatusDemo(state,courseId,status,now){
+  const phase=resolvePhase(state,now);
+  if(phase!=="decision"&&phase!=="adjustment")
+    throw new Error("개설·폐강 확정은 확정 작업기간(2027.1.16~1.17)과 조정기간에만 할 수 있습니다.");
+  if(!["open","closed"].includes(status))throw new Error("강좌 상태는 개설 확정 또는 폐강만 가능합니다.");
+  const course=state.courses.find(c=>c.id===courseId); if(!course)throw new Error("강좌를 찾을 수 없습니다.");
+  const before=courseCounts(state,courseId);
+  const warning=status==="open"&&before.confirmed<MIN_OPEN
+    ?"확정 인원이 폐강 기준 "+MIN_OPEN+"명 미만입니다. 합반 등 예외 개설로 확정합니다.":null;
+  let changed=0, restored=0;
+  course.course_status=status;
+  if(status==="closed"){
+    for(const a of state.applications.filter(a=>a.course_id===courseId&&isActive(a))){
+      a.status="cancelled_closed";changed++;
+      const key=studentKey(a);
+      if(!state.adjustmentRights.includes(key))state.adjustmentRights.push(key);
+    }
+  }else{
+    const candidates=state.applications.filter(a=>a.course_id===courseId&&a.status==="cancelled_closed").sort((a,b)=>a.seq-b.seq);
+    for(const a of candidates){
+      const s={grade:a.grade,class_no:a.class_no,student_no:a.student_no,student_name:a.student_name};
+      if(state.applications.filter(x=>sameStudent(x,s)&&isActive(x)).length>=2)continue;
+      try{checkDuplicates(state,s,course,a.id);}catch(e){continue;}
+      const n=courseCounts(state,courseId);
+      if(n.confirmed<6)a.status="confirmed";
+      else if(n.waitlist<2)a.status="waitlist";
+      else continue;
+      restored++;
+      if(!state.applications.some(x=>sameStudent(x,a)&&x.status==="cancelled_closed"))
+        state.adjustmentRights=state.adjustmentRights.filter(k=>k!==studentKey(a));
+    }
+  }
+  refreshDemoCounts(state);
+  const after=courseCounts(state,courseId);
+  return {ok:true,course_status:status,confirmed_count:after.confirmed,waitlist_count:after.waitlist,
+          cancelled_closed_count:after.cancelled_closed,changed_count:changed,restored_count:restored,warning};
+}
+function teacherUpdateCourseDemo(state,courseId,fields){
+  const course=state.courses.find(c=>c.id===courseId); if(!course)throw new Error("강좌를 찾을 수 없습니다.");
+  const limits={place:100,teacher:100,syllabus_goal:2000,syllabus_daily:4000,syllabus_materials:2000,syllabus_assignment:2000,syllabus_message:2000};
+  for(const key of Object.keys(limits)){
+    const value=String((fields||{})[key]||"").trim();
+    if((key==="place"||key==="teacher")&&!value)throw new Error(key==="place"?"장소를 입력해 주세요.":"담당교사를 입력해 주세요.");
+    if(value.length>limits[key])throw new Error("입력 내용이 너무 깁니다. 항목마다 "+limits[key]+"자 이내로 입력해 주세요.");
+    course[key]=value;
+  }
+  refreshDemoCounts(state); return {ok:true};
+}
+function teacherDeleteDemo(state,applicationId){
+  const idx=state.applications.findIndex(a=>a.id===applicationId);
+  if(idx<0)throw new Error("삭제할 신청을 찾을 수 없습니다.");
+  const removed=state.applications.splice(idx,1)[0];
+  if(removed.status==="confirmed")promoteDemo(state,removed.course_id);
+  refreshDemoCounts(state); return {ok:true};
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={makeCourses,createDemoState,applyDemo,myDemo,cancelDemo,changeDemo,courseCounts,phaseAt,setDemoPhase,hasAdjustmentRight,teacherSetCourseStatusDemo,teacherDeleteDemo,teacherUpdateCourseDemo,MIN_OPEN,PERIOD_START,PERIOD_END,ADJUST_START,ADJUST_END};}
+</script>
+<script>
+"use strict";
+(function(){
+const cfg=(window.JIBJUNG_CONFIG||{});
+const SUPABASE_URL=String(cfg.SUPABASE_URL||"").replace(/\/+$/,"");
+const SUPABASE_KEY=String(cfg.SUPABASE_ANON_KEY||"");
+const DEMO=!(SUPABASE_URL&&SUPABASE_KEY);
+const demoState=createDemoState();
+if(DEMO)demoState.phase="apply";
+let courses=[];
+let myApps=[];
+let myAdjustmentRight=null;
+let teacherApps=[];
+let teacherStatus=null;
+let session=null;
+try{session=JSON.parse(sessionStorage.getItem("jibjung-session")||"null");}catch(e){session=null;}
+
+const $=id=>document.getElementById(id);
+function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function showMsg(text,type){
+  const el=$("message"); el.textContent=text; el.className="msg show "+(type||"info");
+  el.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function courseLabel(c){return c.grade+"학년 "+c.subject+" · "+TIME_LABEL[c.time_slot];}
+function statusLabel(a){
+  if(a.status==="confirmed")return "확정";
+  if(a.status==="waitlist")return "대기 "+(a.waitlist_position||"")+"번";
+  if(a.status==="cancelled_closed")return "폐강으로 취소";
+  return a.status;
+}
+function courseStatusLabel(c){
+  if(c.course_status==="open")return "개설 확정";
+  if(c.course_status==="closed")return "폐강";
+  return "개설·폐강 확정 전";
+}
+function currentPhase(){return DEMO?demoState.phase:phaseAt(new Date());}
+function renderPhaseBanner(){
+  const phase=currentPhase();
+  const detail={
+    before:"1차 신청은 2026.12.31(목)에 시작합니다. 폐강 기준은 확정 인원 3명 이상 개설, 2명 이하 폐강입니다.",
+    apply:"2026.12.31(목)~2027.1.15(금) 신청·변경·취소가 자유롭습니다. 확정 인원 3명 미만 강좌는 폐강될 수 있습니다.",
+    decision:"2027.1.16~1.17은 교사가 개설·폐강을 확정하는 기간입니다. 학생은 조회만 가능합니다.",
+    adjustment:"2027.1.18~1.20 조정기간입니다. 폐강 강좌를 신청했던 학생만 다른 개설 확정 강좌로 변경·추가 신청하거나 남은 신청까지 취소할 수 있습니다.",
+    final:"2027.1.21부터 최종 확정입니다. 학생 신청·변경·취소는 마감됐고 조회만 가능합니다."
+  }[phase];
+  $("phaseBanner").innerHTML="<strong>현재 단계: "+esc(PHASE_LABEL[phase])+"</strong>"
+    +'<span class="phase-detail">'+esc(detail)+' 개설 확정 강좌는 조정기간 취소로 3명 미만이 돼도 다시 폐강하지 않습니다.</span>';
+}
+function fmtDate(v){const d=new Date(v);return isNaN(d)?"":d.toLocaleString("ko-KR",{timeZone:"Asia/Seoul",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"});}
+
+async function rpc(name,args,useSession){
+  const headers={"Content-Type":"application/json","apikey":SUPABASE_KEY,"Authorization":"Bearer "+(useSession&&session?session.access_token:SUPABASE_KEY)};
+  const res=await fetch(SUPABASE_URL+"/rest/v1/rpc/"+name,{method:"POST",headers,body:JSON.stringify(args||{})});
+  const text=await res.text(); let data=null;
+  try{data=text?JSON.parse(text):null;}catch(e){data=text;}
+  if(!res.ok) throw new Error((data&&(data.message||data.hint||data.details))||"요청을 처리하지 못했습니다.");
+  return data;
+}
+async function authRequest(path,body){
+  const res=await fetch(SUPABASE_URL+"/auth/v1/"+path,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY,"Authorization":"Bearer "+(session?session.access_token:SUPABASE_KEY)},body:JSON.stringify(body)});
+  const text=await res.text(); let data=null;
+  try{data=text?JSON.parse(text):null;}catch(e){data=text;}
+  if(!res.ok) throw new Error((data&&(data.msg||data.message||data.error_description))||"로그인 요청을 처리하지 못했습니다.");
+  return data;
+}
+function saveSession(data){
+  session=data&&data.access_token?{access_token:data.access_token,refresh_token:data.refresh_token,user:data.user}:null;
+  if(session)sessionStorage.setItem("jibjung-session",JSON.stringify(session));
+  else sessionStorage.removeItem("jibjung-session");
+}
+function studentInput(){
+  return {grade:Number($("grade").value),class_no:Number($("classNo").value),student_no:Number($("studentNo").value),student_name:$("studentName").value,password:$("studentPassword").value};
+}
+function studentArgs(){
+  const s=validateStudent(studentInput());
+  return {p_grade:s.grade,p_class_no:s.class_no,p_student_no:s.student_no,p_student_name:s.student_name,p_password:s.password};
+}
+
+async function loadCourses(){
+  if(DEMO){refreshDemoCounts(demoState);courses=demoState.courses.map(c=>Object.assign({},c));}
+  else courses=await rpc("public_courses",{},false);
+  renderPhaseBanner(); renderCourses(); renderCourseSelects(); renderTeacherCourses();
+}
+function syllabusHtml(c){
+  const fields=[["강의 목표",c.syllabus_goal],["일자별 강의 내용",c.syllabus_daily],
+    ["교재·준비물",c.syllabus_materials],["과제·평가",c.syllabus_assignment],
+    ["학생에게 전할 말",c.syllabus_message]];
+  if(!fields.some(([,v])=>String(v||"").trim()))
+    return '<p class="muted">강의계획서 준비 중입니다.</p>';
+  return fields.filter(([,v])=>String(v||"").trim())
+    .map(([label,v])=>'<h4>'+esc(label)+'</h4><p>'+esc(v)+'</p>').join("");
+}
+function renderCourses(){
+  const ownGrade=Number($("grade").value);
+  const phase=currentPhase();
+  $("ownGradeNote").textContent=ownGrade+"학년 개설반만 표시됩니다. 자기 학년 강좌만 신청할 수 있고, 같은 과목과 같은 타임은 중복 신청할 수 없습니다.";
+  const list=courses.filter(c=>c.grade===ownGrade);
+  const card=c=>{
+    const confirmed=Number(c.confirmed_count||0), wait=Number(c.waitlist_count||0);
+    const left=Math.max(0,6-confirmed), waitLeft=Math.max(0,2-wait);
+    let seat,cls,btn,disabled="",reason="";
+    if(c.course_status==="closed"){seat="폐강된 강좌입니다";cls="full";btn="폐강";disabled="disabled";reason="폐강 강좌는 신청할 수 없습니다.";}
+    else if(left>0){seat="확정 "+confirmed+"/6명 · 남은 자리 "+left+"석";cls="ok";btn="신청하기";}
+    else if(waitLeft>0){seat="정원 마감 · 대기 "+wait+"/2명 · 대기 가능";cls="wait";btn="대기 신청하기";}
+    else{seat="정원과 대기 모두 마감";cls="full";btn="마감";disabled="disabled";}
+    if(!disabled&&phase!=="apply"){
+      if(phase==="adjustment"){
+        if(c.course_status!=="open"){disabled="disabled";btn="신청 불가";reason="조정기간에는 개설 확정 강좌만 신청할 수 있습니다.";}
+        else if(myAdjustmentRight===null){disabled="disabled";reason="내 신청을 조회해 조정권을 확인한 뒤 신청할 수 있습니다.";}
+        else if(!myAdjustmentRight){disabled="disabled";reason="폐강 강좌를 신청했던 학생만 조정기간에 신청할 수 있습니다.";}
+      }else{
+        disabled="disabled";
+        reason=phase==="decision"?"확정 작업기간에는 조회만 가능합니다."
+          :phase==="final"?"최종 확정되어 신청이 마감됐습니다.":"아직 신청기간이 아닙니다.";
+      }
+    }
+    return '<article class="course time-'+esc(String(c.time_slot).toLowerCase())+(c.course_status==="closed"?" closed":"")+'">'
+      +'<span class="time-badge">'+esc(TIME_LABEL[c.time_slot])+'</span>'
+      +'<span class="course-state '+esc(c.course_status||"pending")+'">'+esc(courseStatusLabel(c))+'</span>'
+      +'<h3>'+esc(c.grade)+'학년 '+esc(c.subject)+'</h3>'
+      +'<div class="meta">2027.2.15(월)~2.24(수) 기간 전체 수강</div>'
+      +'<div class="meta">장소 '+esc(c.place||"추후 안내")+' · 담당교사 '+esc(c.teacher||"추후 입력")+'</div>'
+      +'<div class="seat '+cls+'">'+esc(seat)+'</div>'
+      +'<button type="button" class="btn secondary" data-syllabus="'+esc(c.id)+'">강의계획서 보기</button>'
+      +'<div class="syllabus hidden" id="syllabus-'+esc(c.id)+'">'+syllabusHtml(c)+'</div>'
+      +'<button type="button" class="btn" data-apply="'+esc(c.id)+'" '+disabled+'>'+esc(btn)+'</button>'
+      +(reason?'<div class="btn-reason">'+esc(reason)+'</div>':"")
+      +'</article>';
+  };
+  const section=(slot,title,time)=>'<div class="time-section time-'+slot.toLowerCase()+'"><span>'+title+'</span><span>'+time+'</span></div>'
+    +list.filter(c=>c.time_slot===slot).map(card).join("");
+  $("courseGrid").innerHTML=list.length
+    ?section("A","A타임","09:00~10:40")+section("B","B타임","10:50~12:30")
+    :'<p class="muted">표시할 강좌가 없습니다.</p>';
+}
+function renderCourseSelects(){
+  const options=courses.map(c=>'<option value="'+esc(c.id)+'">'+esc(courseLabel(c))+'</option>').join("");
+  const edit=$("editCourse"), filter=$("teacherCourseFilter");
+  const editValue=edit.value, filterValue=filter.value;
+  edit.innerHTML=options; filter.innerHTML='<option value="">전체 강좌</option>'+options;
+  if(editValue)edit.value=editValue;
+  if(filterValue)filter.value=filterValue;
+  syncEditCourse();
+}
+function syncEditCourse(){
+  const c=courses.find(x=>x.id===$("editCourse").value);
+  if(!c)return;
+  $("editPlace").value=c.place||"추후 안내";
+  $("editTeacher").value=c.teacher||"추후 입력";
+  $("editSyllabusGoal").value=c.syllabus_goal||"";
+  $("editSyllabusDaily").value=c.syllabus_daily||"";
+  $("editSyllabusMaterials").value=c.syllabus_materials||"";
+  $("editSyllabusAssignment").value=c.syllabus_assignment||"";
+  $("editSyllabusMessage").value=c.syllabus_message||"";
+}
+
+async function applyCourse(courseId){
+  try{
+    let result;
+    if(DEMO) result=applyDemo(demoState,studentInput(),courseId,new Date());
+    else result=await rpc("apply_course",Object.assign(studentArgs(),{p_course_id:courseId}),false);
+    showMsg(result.status==="confirmed"?"신청이 확정됐습니다.":"대기 "+result.waitlist_position+"번으로 신청됐습니다. 확정 자리가 비면 자동으로 승격됩니다.","ok");
+    await loadCourses();
+  }catch(e){showMsg(e.message,"err");}
+}
+async function lookupMine(){
+  try{
+    if(DEMO) myApps=myDemo(demoState,studentInput());
+    else myApps=await rpc("my_applications",studentArgs(),false);
+    myAdjustmentRight=myApps.some(a=>a.status==="cancelled_closed"||a.adjustment_right);
+    renderCourses(); renderMine();
+    showMsg(myApps.length?"신청 내역 "+myApps.length+"건을 찾았습니다.":"신청 내역이 없습니다.","info");
+  }catch(e){showMsg(e.message,"err");}
+}
+function renderMine(){
+  if(!myApps.length){$("myList").innerHTML='<p class="muted">신청 내역이 없습니다.</p>';return;}
+  const phase=currentPhase();
+  const canAdjust=phase==="apply"||(phase==="adjustment"&&myApps.some(a=>a.status==="cancelled_closed"||a.adjustment_right));
+  const blockReason=phase==="decision"?"확정 작업기간에는 조회만 가능합니다."
+    :phase==="final"?"최종 확정되어 변경·취소가 마감됐습니다."
+    :phase==="adjustment"&&!canAdjust?"폐강 강좌를 신청했던 학생만 조정기간에 변경·취소할 수 있습니다."
+    :phase==="before"?"아직 신청기간이 아닙니다.":"";
+  $("myList").innerHTML=myApps.map(a=>{
+    const targets=courses.filter(c=>c.grade===a.grade&&c.id!==a.course_id&&c.course_status!=="closed"
+      &&(phase!=="adjustment"||c.course_status==="open"));
+    const options=targets.map(c=>'<option value="'+esc(c.id)+'">'+esc(courseLabel(c))+' · '+esc(courseStatusLabel(c))+' (확정 '+esc(c.confirmed_count)+'/6 · 대기 '+esc(c.waitlist_count)+'/2)</option>').join("");
+    const closed=a.status==="cancelled_closed";
+    const guide=closed
+      ?'<div class="meta" style="color:var(--red);font-weight:800">이 강좌는 폐강되어 신청이 취소됐습니다. 조정기간(2027.1.18~1.20)에 다른 개설 확정 강좌로 변경하거나, 남은 신청까지 취소할 수 있습니다.</div>'
+      :(phase==="adjustment"&&canAdjust?'<div class="meta">조정기간에는 이 신청을 다른 개설 확정 강좌로 변경하거나 취소할 수 있습니다.</div>':"");
+    const controls=canAdjust
+      ?'<div class="row"><div><label>변경할 강좌</label><select id="change-'+esc(a.id)+'">'+options+'</select></div>'
+        +'<button type="button" class="btn secondary" data-change="'+esc(a.id)+'" '+(options?"":"disabled")+'>이 강좌로 변경</button>'
+        +(closed?"":'<button type="button" class="btn danger" data-cancel="'+esc(a.id)+'">신청 취소</button>')
+        +'</div>'+(options?"":'<div class="btn-reason">변경할 수 있는 강좌가 없습니다.</div>')
+      :'<div class="btn-reason">'+esc(blockReason)+'</div>';
+    return '<div class="my-item'+(closed?" closed-item":"")+'"><strong>'+esc(a.grade)+'학년 '+esc(a.subject)+'</strong> · '+esc(TIME_LABEL[a.time_slot])
+      +' · <span class="status-'+esc(a.status)+'">'+esc(statusLabel(a))+'</span>'
+      +' · <span class="course-state '+esc(a.course_status||"pending")+'">'+esc(courseStatusLabel(a))+'</span>'
+      +'<div class="meta">2027.2.15(월)~2.24(수) · 장소 '+esc(a.place||"추후 안내")+' · 담당교사 '+esc(a.teacher||"추후 입력")+'</div>'
+      +guide+controls+'</div>';
+  }).join("");
+}
+async function cancelMine(id){
+  if(!confirm("이 신청을 취소할까요?"))return;
+  try{
+    if(DEMO) cancelDemo(demoState,studentInput(),id,new Date());
+    else await rpc("cancel_application",Object.assign(studentArgs(),{p_application_id:id}),false);
+    showMsg("신청을 취소했습니다.","ok");
+    await loadCourses(); await lookupMine();
+  }catch(e){showMsg(e.message,"err");}
+}
+async function changeMine(id){
+  const select=$("change-"+id); if(!select||!select.value)return;
+  try{
+    let result;
+    if(DEMO) result=changeDemo(demoState,studentInput(),id,select.value,new Date());
+    else result=await rpc("change_application",Object.assign(studentArgs(),{p_application_id:id,p_new_course_id:select.value}),false);
+    showMsg(result.status==="confirmed"?"강좌를 변경했고 확정됐습니다.":"강좌를 변경했고 대기 "+result.waitlist_position+"번입니다.","ok");
+    await loadCourses(); await lookupMine();
+  }catch(e){showMsg(e.message,"err");}
+}
+
+function setTeacherPanels(){
+  const loggedIn=!!teacherStatus;
+  $("teacherAuthPanel").classList.toggle("hidden",loggedIn);
+  $("teacherPendingPanel").classList.toggle("hidden",!(loggedIn&&!teacherStatus.approved));
+  $("teacherMainPanel").classList.toggle("hidden",!(loggedIn&&teacherStatus.approved));
+  $("adminPanel").classList.toggle("hidden",!(loggedIn&&teacherStatus.approved&&teacherStatus.is_admin));
+  if(loggedIn&&teacherStatus.approved){
+    $("teacherInfo").textContent=(DEMO?"데모 교사 화면 · ":"")+teacherStatus.email+(teacherStatus.is_admin?" · 관리자":" · 교사");
+  }
+}
+async function loadTeacherStatus(){
+  if(DEMO)return;
+  if(!session){teacherStatus=null;setTeacherPanels();return;}
+  const rows=await rpc("my_teacher_status",{},true);
+  teacherStatus=Array.isArray(rows)?rows[0]:rows;
+  setTeacherPanels();
+  if(teacherStatus&&teacherStatus.approved)await loadTeacherData();
+}
+async function teacherLogin(){
+  try{
+    if(DEMO){showMsg("데모 모드에서는 아래 데모 교사 화면 버튼을 눌러 주세요.","info");return;}
+    const email=$("teacherEmail").value.trim(), password=$("teacherPassword").value;
+    if(!email||password.length<10)throw new Error("이메일과 10자 이상 비밀번호를 입력해 주세요.");
+    const data=await authRequest("token?grant_type=password",{email,password});
+    saveSession(data); await loadTeacherStatus();
+    showMsg(teacherStatus&&teacherStatus.approved?"로그인했습니다.":"로그인했습니다. 관리자 승인 대기 중입니다.","ok");
+  }catch(e){showMsg(e.message,"err");}
+}
+async function teacherSignup(){
+  try{
+    if(DEMO){showMsg("데모 모드에서는 가입이 저장되지 않습니다. 데모 교사 화면을 눌러 주세요.","info");return;}
+    const email=$("teacherEmail").value.trim(), password=$("teacherPassword").value;
+    if(!email||password.length<10)throw new Error("이메일과 10자 이상 비밀번호를 입력해 주세요.");
+    const data=await authRequest("signup",{email,password});
+    if(data&&data.access_token){saveSession(data);await loadTeacherStatus();showMsg("가입했습니다. 관리자 승인 후 명단을 볼 수 있습니다.","ok");}
+    else showMsg("가입 신청을 보냈습니다. 이메일 확인 메일이 오면 확인한 뒤 로그인해 주세요.","ok");
+  }catch(e){showMsg(e.message,"err");}
+}
+async function teacherLogout(){
+  if(!DEMO&&session){try{await authRequest("logout",{});}catch(e){}}
+  saveSession(null); teacherStatus=null; teacherApps=[]; setTeacherPanels(); renderTeacherTable();
+  showMsg("로그아웃했습니다.","info");
+}
+function demoTeacherApps(){
+  return demoState.applications.map(a=>{const c=demoState.courses.find(x=>x.id===a.course_id);
+    const wait=demoState.applications.filter(x=>x.course_id===a.course_id&&x.status==="waitlist").sort((x,y)=>x.seq-y.seq);
+    return {id:a.id,course_id:a.course_id,subject:c.subject,course_grade:c.grade,time_slot:c.time_slot,place:c.place,teacher:c.teacher,course_status:c.course_status,grade:a.grade,class_no:a.class_no,student_no:a.student_no,student_name:a.student_name,status:a.status,waitlist_position:a.status==="waitlist"?wait.findIndex(x=>x.id===a.id)+1:null,created_at:a.created_at};});
+}
+async function loadTeacherData(){
+  if(DEMO){teacherApps=demoTeacherApps();}
+  else teacherApps=await rpc("teacher_list_applications",{},true);
+  renderTeacherTable();
+  if(teacherStatus&&teacherStatus.is_admin)await loadTeachers();
+}
+function renderTeacherCourses(){
+  const body=$("teacherCourseBody"); if(!body)return;
+  const phase=currentPhase();
+  const canDecide=phase==="decision"||phase==="adjustment";
+  body.innerHTML=courses.map(c=>{
+    const confirmed=Number(c.confirmed_count||0), wait=Number(c.waitlist_count||0);
+    const criterion=c.course_status==="open"&&confirmed<MIN_OPEN
+      ?'<span class="criterion-warn">기준 미달 예외 개설</span>'
+      :confirmed>=MIN_OPEN?'<span class="criterion-ok">3명 이상 · 개설 가능</span>'
+      :'<span class="criterion-close">2명 이하 · 폐강 대상</span>';
+    const reason=canDecide?"":'<div class="btn-reason">확정 작업기간·조정기간에만 바꿀 수 있습니다.</div>';
+    return '<tr><td><strong>'+esc(c.grade)+'학년 '+esc(c.subject)+'</strong><br><span class="muted">'+esc(TIME_LABEL[c.time_slot])+'</span></td>'
+      +'<td>확정 '+confirmed+'/6명<br>대기 '+wait+'/2명</td>'
+      +'<td>'+criterion+'</td>'
+      +'<td><span class="course-state '+esc(c.course_status||"pending")+'">'+esc(courseStatusLabel(c))+'</span></td>'
+      +'<td><div class="row" style="gap:6px">'
+      +'<button type="button" class="btn small" data-course-open="'+esc(c.id)+'" '+(!canDecide||c.course_status==="open"?"disabled":"")+'>개설 확정</button>'
+      +'<button type="button" class="btn danger small" data-course-close="'+esc(c.id)+'" '+(!canDecide||c.course_status==="closed"?"disabled":"")+'>폐강</button>'
+      +'</div>'+reason+'</td></tr>';
+  }).join("");
+}
+async function setCourseStatus(courseId,status){
+  const course=courses.find(c=>c.id===courseId); if(!course)return;
+  const confirmed=Number(course.confirmed_count||0);
+  let question;
+  if(status==="open"&&confirmed<MIN_OPEN)
+    question=courseLabel(course)+"은(는) 확정 "+confirmed+"명으로 폐강 기준 3명 미만입니다. 합반 등 예외로 개설 확정할까요?";
+  else if(status==="closed"&&confirmed>=MIN_OPEN)
+    question=courseLabel(course)+"은(는) 확정 "+confirmed+"명으로 개설 기준을 충족합니다. 그래도 폐강할까요? 신청자는 조정권을 갖습니다.";
+  else if(status==="closed")
+    question=courseLabel(course)+"을(를) 폐강할까요? 신청은 ‘폐강으로 취소’로 남고 해당 학생에게 조정권이 생깁니다.";
+  else question=courseLabel(course)+"을(를) 개설 확정할까요?";
+  if(!confirm(question))return;
+  try{
+    let result;
+    if(DEMO)result=teacherSetCourseStatusDemo(demoState,courseId,status,new Date());
+    else result=await rpc("teacher_set_course_status",{p_course_id:courseId,p_status:status},true);
+    showMsg((status==="open"?"개설 확정했습니다.":"폐강했습니다.")
+      +(result&&result.warning?" "+result.warning:"")
+      +(result&&result.restored_count?" 신청 "+result.restored_count+"건을 복원했습니다.":""),"ok");
+    await loadCourses(); await loadTeacherData();
+    if(myApps.length)await lookupMine();
+  }catch(e){showMsg(e.message,"err");}
+}
+function renderTeacherTable(){
+  const filter=$("teacherCourseFilter").value;
+  const list=teacherApps.filter(a=>!filter||a.course_id===filter);
+  const confirmed=teacherApps.filter(a=>a.status==="confirmed").length;
+  const wait=teacherApps.filter(a=>a.status==="waitlist").length;
+  const closedCancelled=teacherApps.filter(a=>a.status==="cancelled_closed").length;
+  $("teacherStats").textContent="전체 신청 "+teacherApps.length+"건 · 확정 "+confirmed+"명 · 대기 "+wait+"명 · 폐강으로 취소 "+closedCancelled+"건";
+  $("teacherTableBody").innerHTML=list.map(a=>'<tr><td>'+esc(a.course_grade)+'학년 '+esc(a.subject)+'<br><span class="muted">'+esc(TIME_LABEL[a.time_slot])+'</span></td>'
+    +'<td>'+esc(a.grade)+'학년 '+esc(a.class_no)+'반 '+esc(a.student_no)+'번 '+esc(a.student_name)+'</td>'
+    +'<td class="status-'+esc(a.status)+'">'+esc(statusLabel(a))+'<br><span class="muted">'+esc(courseStatusLabel(a))+'</span></td><td>'+esc(fmtDate(a.created_at))+'</td>'
+    +'<td><button type="button" class="btn danger small" data-teacher-delete="'+esc(a.id)+'">삭제</button></td></tr>').join("")
+    ||'<tr><td colspan="5" class="muted">신청 내역이 없습니다.</td></tr>';
+}
+async function loadTeachers(){
+  let teachers;
+  if(DEMO)teachers=demoState.teachers;
+  else teachers=await rpc("admin_list_teachers",{},true);
+  const pending=teachers.filter(t=>!t.approved).length;
+  $("pendingCount").textContent="승인 대기 "+pending+"명";
+  $("teacherApprovalBody").innerHTML=teachers.map(t=>'<tr><td>'+esc(t.email)+(t.is_admin?' <strong>(관리자)</strong>':'')+'</td>'
+    +'<td>'+(t.approved?"승인됨":"승인 대기")+'</td><td>'+esc(fmtDate(t.created_at))+'</td>'
+    +'<td>'+(t.is_admin?'<span class="muted">관리자</span>':'<button type="button" class="btn small '+(t.approved?"danger":"")+'" data-approve="'+esc(t.user_id)+'" data-approved="'+(t.approved?"false":"true")+'">'+(t.approved?"승인 해제":"승인")+'</button>')+'</td></tr>').join("");
+}
+async function saveCourse(){
+  try{
+    const id=$("editCourse").value, place=$("editPlace").value.trim(), teacher=$("editTeacher").value.trim();
+    if(!place||!teacher)throw new Error("장소와 담당교사를 입력해 주세요.");
+    const fields={place,teacher,
+      syllabus_goal:$("editSyllabusGoal").value,syllabus_daily:$("editSyllabusDaily").value,
+      syllabus_materials:$("editSyllabusMaterials").value,syllabus_assignment:$("editSyllabusAssignment").value,
+      syllabus_message:$("editSyllabusMessage").value};
+    if(DEMO)teacherUpdateCourseDemo(demoState,id,fields);
+    else await rpc("teacher_update_course",{p_course_id:id,p_place:place,p_teacher:teacher,
+      p_syllabus_goal:fields.syllabus_goal,p_syllabus_daily:fields.syllabus_daily,
+      p_syllabus_materials:fields.syllabus_materials,p_syllabus_assignment:fields.syllabus_assignment,
+      p_syllabus_message:fields.syllabus_message},true);
+    showMsg("장소·담당교사·강의계획서를 저장했습니다.","ok");
+    await loadCourses(); if(teacherStatus&&teacherStatus.approved)await loadTeacherData();
+  }catch(e){showMsg(e.message,"err");}
+}
+async function teacherDelete(id){
+  if(!confirm("이 신청을 삭제할까요? 확정 신청이면 대기 1번이 자동 승격됩니다."))return;
+  try{
+    if(DEMO)teacherDeleteDemo(demoState,id);
+    else await rpc("teacher_delete_application",{p_application_id:id},true);
+    showMsg("신청을 삭제했습니다.","ok");
+    await loadCourses(); await loadTeacherData();
+  }catch(e){showMsg(e.message,"err");}
+}
+async function setApproval(userId,approved){
+  try{
+    if(DEMO){const t=demoState.teachers.find(x=>x.user_id===userId);if(t)t.approved=approved;}
+    else await rpc("admin_set_teacher_approval",{p_user_id:userId,p_approved:approved},true);
+    showMsg(approved?"교사를 승인했습니다.":"교사 승인을 해제했습니다.","ok");
+    await loadTeachers();
+  }catch(e){showMsg(e.message,"err");}
+}
+function downloadCsv(){
+  const rows=[["학년","과목","타임","강좌상태","장소","담당교사","학생학년","반","번호","이름","상태","대기순번","신청시각"]];
+  for(const a of teacherApps)rows.push([a.course_grade,a.subject,TIME_LABEL[a.time_slot],courseStatusLabel(a),a.place,a.teacher,a.grade,a.class_no,a.student_no,a.student_name,statusLabel(a),a.waitlist_position||"",a.created_at]);
+  const csv="\ufeff"+rows.map(r=>r.map(v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
+  const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  const a=document.createElement("a");a.href=url;a.download="집중채움_특강_신청명단.csv";a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+document.querySelectorAll("[data-tab]").forEach(btn=>btn.addEventListener("click",()=>{
+  document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b===btn));
+  for(const name of ["apply","mine","teacher"])$("tab-"+name).classList.toggle("hidden",name!==btn.dataset.tab);
+}));
+$("grade").addEventListener("change",()=>{myAdjustmentRight=null;renderCourses();});
+for(const id of ["classNo","studentNo","studentName","studentPassword"])
+  $(id).addEventListener("change",()=>{myAdjustmentRight=null;renderCourses();});
+$("courseGrid").addEventListener("click",e=>{
+  const syllabusBtn=e.target.closest("[data-syllabus]");
+  if(syllabusBtn){
+    const box=$("syllabus-"+syllabusBtn.dataset.syllabus);
+    if(box){box.classList.toggle("hidden");
+      syllabusBtn.textContent=box.classList.contains("hidden")?"강의계획서 보기":"강의계획서 닫기";}
+    return;
+  }
+  const b=e.target.closest("[data-apply]");if(b)applyCourse(b.dataset.apply);
+});
+$("demoPhase").addEventListener("change",async e=>{
+  setDemoPhase(demoState,e.target.value);
+  renderPhaseBanner(); renderCourses(); renderTeacherCourses();
+  if(myApps.length)renderMine();
+  showMsg("데모 단계를 ‘"+PHASE_LABEL[demoState.phase]+"’(으)로 바꿨습니다.","info");
+});
+$("teacherCourseBody").addEventListener("click",e=>{
+  const open=e.target.closest("[data-course-open]"), close=e.target.closest("[data-course-close]");
+  if(open)setCourseStatus(open.dataset.courseOpen,"open");
+  if(close)setCourseStatus(close.dataset.courseClose,"closed");
+});
+$("lookupBtn").addEventListener("click",lookupMine);
+$("myList").addEventListener("click",e=>{
+  const cancel=e.target.closest("[data-cancel]"), change=e.target.closest("[data-change]");
+  if(cancel)cancelMine(cancel.dataset.cancel);
+  if(change)changeMine(change.dataset.change);
+});
+$("teacherLoginBtn").addEventListener("click",teacherLogin);
+$("teacherSignupBtn").addEventListener("click",teacherSignup);
+$("demoTeacherBtn").addEventListener("click",async()=>{
+  teacherStatus={email:"jhs9953@gmail.com",approved:true,is_admin:true};
+  setTeacherPanels(); await loadTeacherData();
+});
+$("teacherRecheckBtn").addEventListener("click",async()=>{try{await loadTeacherStatus();}catch(e){showMsg(e.message,"err");}});
+$("teacherLogoutBtn1").addEventListener("click",teacherLogout);
+$("teacherLogoutBtn2").addEventListener("click",teacherLogout);
+$("teacherRefreshBtn").addEventListener("click",async()=>{try{await loadCourses();await loadTeacherData();}catch(e){showMsg(e.message,"err");}});
+$("csvBtn").addEventListener("click",downloadCsv);
+$("editCourse").addEventListener("change",syncEditCourse);
+$("saveCourseBtn").addEventListener("click",saveCourse);
+$("teacherCourseFilter").addEventListener("change",renderTeacherTable);
+$("teacherTableBody").addEventListener("click",e=>{const b=e.target.closest("[data-teacher-delete]");if(b)teacherDelete(b.dataset.teacherDelete);});
+$("teacherApprovalBody").addEventListener("click",e=>{const b=e.target.closest("[data-approve]");if(b)setApproval(b.dataset.approve,b.dataset.approved==="true");});
+
+(async function init(){
+  const badge=$("modeBadge");
+  badge.textContent=DEMO?"데모 모드":"운영 모드";
+  badge.classList.toggle("live",!DEMO);
+  $("demoNotice").classList.toggle("hidden",!DEMO);
+  $("demoTeacherBtn").classList.toggle("hidden",!DEMO);
+  $("demoPhasePanel").classList.toggle("hidden",!DEMO);
+  if(DEMO)$("demoPhase").value=demoState.phase;
+  renderPhaseBanner();
+  try{
+    await loadCourses();
+    if(!DEMO&&session)await loadTeacherStatus();
+    else setTeacherPanels();
+  }catch(e){showMsg("강좌를 불러오지 못했습니다. "+e.message,"err");}
+})();
+})();
+</script>
+</body>
+</html>
