@@ -63,6 +63,9 @@
     .phase-banner .phase-detail{display:block;margin:0}.tabs{gap:6px}.tabs button{padding:8px 6px;font-size:13px}
   }
   .slot-btns{display:flex;gap:6px}
+  .level{display:inline-block;border-radius:6px;padding:1px 7px;margin-right:6px;font-size:13px;font-weight:700;white-space:nowrap}.level.basic{background:#ccfbf1;color:#115e59}.level.plus{background:#ede9fe;color:#5b21b6}
+  #levelNote{margin:0 0 8px}#levelNote .level:not(:first-child){margin-left:8px}
+  @media(max-width:640px){.slot .level{display:block;width:max-content;margin:0 auto 2px;font-size:12px}#levelNote>span:last-child{display:block}}
   /* 교사 화면 */
   body.teacher-mode .student-only{display:none}
   body.teacher-mode header{padding:14px 18px}body.teacher-mode header p{display:none}body.teacher-mode h1{font-size:22px;margin:0}
@@ -148,6 +151,7 @@
   <section id="tab-apply">
     <div class="panel">
       <div class="s-head"><h2 id="courseTitle">강좌 선택</h2><span class="muted" id="ownGradeNote"></span></div>
+      <p class="muted s-hint" id="levelNote"></p>
       <div id="applyLock" class="notice hidden"></div>
       <div id="courseGrid">강좌를 불러오는 중입니다.</div>
     </div>
@@ -540,6 +544,11 @@ let editDirty=false;
 let pendingTeachers=0;
 const picked=new Set();
 const SCHOOL_DAYS=["2.15(월)","2.16(화)","2.17(수)","2.18(목)","2.19(금)","2.22(월)","2.23(화)","2.24(수)"];
+// 반 성격(권장 표시). 과목·타임을 바꾸려면 여기만 고치면 됩니다. 신청을 막지는 않습니다.
+const LEVELS={"수학-A":"기초 다지기","수학-B":"실력 다지기","영어-A":"실력 다지기","영어-B":"기초 다지기"};
+const LEVEL_DESC={"기초 다지기":"개념부터 차근차근","실력 다지기":"문제를 더 풀어 보기"};
+function levelOf(c){return LEVELS[c.subject+"-"+c.time_slot]||"";}
+function levelTag(c){const l=levelOf(c);return l?'<span class="level '+(l==="기초 다지기"?"basic":"plus")+'">'+esc(l)+'</span>':"";}
 const NO_PLACE="추후 안내", NO_TEACHER="추후 입력";
 let msgTimer=null;
 try{session=JSON.parse(sessionStorage.getItem("jibjung-session")||"null");}catch(e){session=null;}
@@ -551,7 +560,7 @@ function showMsg(text,type){
   clearTimeout(msgTimer);
   msgTimer=setTimeout(()=>{el.className="msg";},type==="err"?12000:6000);
 }
-function courseLabel(c){return c.grade+"학년 "+c.subject+" · "+TIME_LABEL[c.time_slot];}
+function courseLabel(c){const l=levelOf(c);return c.grade+"학년 "+c.subject+" · "+TIME_LABEL[c.time_slot]+(l?" · "+l:"");}
 function statusLabel(a){
   if(a.status==="confirmed")return "확정";
   if(a.status==="waitlist")return "대기 "+(a.waitlist_position||"")+"번";
@@ -640,6 +649,7 @@ function renderCourses(){
   const ownGrade=Number($("grade").value), phase=currentPhase();
   $("courseTitle").textContent=ownGrade+"학년 강좌 선택";
   $("ownGradeNote").textContent="최대 2과목 · 같은 과목이나 같은 타임은 하나만 · 정원 6명, 대기 2명";
+  $("levelNote").innerHTML='수학·영어 <span class="level basic">기초 다지기</span>'+LEVEL_DESC["기초 다지기"]+' <span class="level plus">실력 다지기</span>'+LEVEL_DESC["실력 다지기"]+' <span>(권장이며, 어느 반이든 신청할 수 있습니다.)</span>';
   const lock=phase==="apply"?"":phase==="adjustment"
     ?(myAdjustmentRight===null?"조정기간입니다. ‘내 신청 조회·수정·취소’에서 먼저 조회하면 신청할 수 있는지 확인됩니다."
       :!myAdjustmentRight?"폐강 강좌를 신청했던 학생만 조정기간에 신청할 수 있습니다.":"개설 확정된 강좌만 신청할 수 있습니다.")
@@ -657,8 +667,8 @@ function renderCourses(){
     else{seat="마감";cls="full";btn="마감";off=true;}
     if(phase!=="apply"&&!(phase==="adjustment"&&myAdjustmentRight&&c.course_status==="open"))off=true;
     const extra=[c.course_status==="open"?"개설 확정":"",hasTeacher(c)?c.teacher+" 선생님":"",hasPlace(c)?c.place:""].filter(Boolean).join(" · ");
-    const name=c.grade+"학년 "+c.subject+" "+c.time_slot+"타임 ";
-    return '<td class="time-'+slot.toLowerCase()+(closed?" closed":"")+'"><div class="slot"><div class="slot-info"><span class="seat '+cls+'">'+esc(seat)+'</span>'+(extra?'<small>'+esc(extra)+'</small>':'')+'</div>'
+    const name=c.grade+"학년 "+c.subject+" "+c.time_slot+"타임 "+(levelOf(c)?levelOf(c)+" ":"");
+    return '<td class="time-'+slot.toLowerCase()+(closed?" closed":"")+'"><div class="slot"><div class="slot-info">'+levelTag(c)+'<span class="seat '+cls+'">'+esc(seat)+'</span>'+(extra?'<small>'+esc(extra)+'</small>':'')+'</div>'
       +'<div class="slot-btns"><button type="button" class="btn secondary" data-syllabus="'+esc(c.id)+'" aria-label="'+esc(name)+'계획서 보기">계획서</button>'
       +'<button type="button" class="btn" data-apply="'+esc(c.id)+'" aria-label="'+esc(name+btn)+'" '+(off?"disabled":"")+'>'+esc(btn)+'</button></div></div></td>';
   };
@@ -771,7 +781,7 @@ function renderMine(){
         +(closed?"":'<button type="button" class="btn danger" data-cancel="'+esc(a.id)+'">신청 취소</button>')
         +'</div>'+(options?"":'<div class="btn-reason">변경할 수 있는 강좌가 없습니다.</div>')
       :'<div class="btn-reason">'+esc(blockReason)+'</div>';
-    return '<div class="my-item'+(closed?" closed-item":"")+'"><strong>'+esc(a.grade)+'학년 '+esc(a.subject)+'</strong> · '+esc(TIME_LABEL[a.time_slot])
+    return '<div class="my-item'+(closed?" closed-item":"")+'"><strong>'+esc(a.grade)+'학년 '+esc(a.subject)+'</strong> '+levelTag(a)+' · '+esc(TIME_LABEL[a.time_slot])
       +' · <span class="status-'+esc(a.status)+'">'+esc(statusLabel(a))+'</span>'
       +' · <span class="course-state '+esc(a.course_status||"pending")+'">'+esc(courseStatusLabel(a))+'</span>'
       +'<div class="meta">2027.2.15(월)~2.24(수) · 장소 '+esc(a.place||"추후 안내")+' · 담당교사 '+esc(a.teacher||"추후 입력")+'</div>'
@@ -843,7 +853,7 @@ function renderHome(){
     const c=courses.find(x=>x.subject===subject&&x.grade===g&&x.time_slot===slot); if(!c)return "<td></td>";
     const n=Number(c.confirmed_count||0), w=Number(c.waitlist_count||0);
     const cls=c.course_status==="closed"?"closed":n>=6?"full":n>=MIN_OPEN?"ok":n?"low":"zero";
-    const note=c.course_status==="closed"?"폐강":[c.course_status==="open"?"개설":"",w?"대기 "+w:""].filter(Boolean).join(" · ");
+    const note=c.course_status==="closed"?"폐강":[levelOf(c).slice(0,2),c.course_status==="open"?"개설":"",w?"대기 "+w:""].filter(Boolean).join(" · ");
     return '<td><button type="button" class="'+cls+'" data-board="'+esc(c.id)+'" aria-label="'+esc(courseLabel(c)+" 확정 "+n+"명 대기 "+w+"명 "+courseStatusLabel(c))+'"><b>'+n+'</b>'+(note?'<small>'+note+'</small>':'')+'</button></td>';
   }).join("")).join("")+'</tr>').join("");
   $("teacherBoard").innerHTML=head+'</tr>'+sub+'</tr></thead><tbody>'+body+'</tbody>';
@@ -916,7 +926,7 @@ function renderTeacherCourses(){
       ?'<span class="criterion-warn">기준 미달 예외 개설</span>'
       :confirmed>=MIN_OPEN?'<span class="criterion-ok">3명 이상 · 개설 가능</span>'
       :'<span class="criterion-close">2명 이하 · 폐강 대상</span>';
-    return '<tr><td><input type="checkbox" data-pick="'+esc(c.id)+'" aria-label="'+esc(courseLabel(c))+' 선택" '+(picked.has(c.id)?"checked ":"")+(canDecide?"":"disabled")+'></td><td><strong>'+esc(c.grade)+'학년 '+esc(c.subject)+'</strong><br><span class="muted">'+esc(TIME_LABEL[c.time_slot])+'</span></td>'
+    return '<tr><td><input type="checkbox" data-pick="'+esc(c.id)+'" aria-label="'+esc(courseLabel(c))+' 선택" '+(picked.has(c.id)?"checked ":"")+(canDecide?"":"disabled")+'></td><td><strong>'+esc(c.grade)+'학년 '+esc(c.subject)+'</strong> '+levelTag(c)+'<br><span class="muted">'+esc(TIME_LABEL[c.time_slot])+'</span></td>'
       +'<td>확정 '+confirmed+'/6명<br>대기 '+wait+'/2명</td>'
       +'<td>'+criterion+'</td>'
       +'<td><span class="course-state '+esc(c.course_status||"pending")+'">'+esc(courseStatusLabel(c))+'</span></td>'
@@ -1007,7 +1017,7 @@ function renderTeacherTable(){
     return;
   }
   $("teacherTableHead").innerHTML="<tr><th>강좌</th><th>학생</th><th>상태</th><th>신청 시각</th><th>관리</th></tr>";
-  $("teacherTableBody").innerHTML=list.map(a=>'<tr><td>'+esc(a.course_grade)+'학년 '+esc(a.subject)+'<br><span class="muted">'+esc(TIME_LABEL[a.time_slot])+'</span></td>'
+  $("teacherTableBody").innerHTML=list.map(a=>'<tr><td>'+esc(a.course_grade)+'학년 '+esc(a.subject)+' '+levelTag(a)+'<br><span class="muted">'+esc(TIME_LABEL[a.time_slot])+'</span></td>'
     +'<td>'+esc(a.grade)+'학년 '+esc(a.class_no)+'반 '+esc(a.student_no)+'번 <strong>'+esc(a.student_name)+'</strong></td>'
     +'<td class="status-'+esc(a.status)+'">'+esc(statusLabel(a))+'<br><span class="muted">'+esc(courseStatusLabel(a))+'</span></td><td>'+esc(fmtDate(a.created_at))+'</td>'
     +'<td><button type="button" class="btn danger small" data-teacher-delete="'+esc(a.id)+'">삭제</button></td></tr>').join("")||none(5);
@@ -1016,7 +1026,7 @@ function printSheets(){
   const list=sheetCourses(); if(!list.length)return;
   $("printArea").innerHTML=list.map(c=>{
     const rows=teacherApps.filter(a=>a.course_id===c.id&&a.status==="confirmed").sort((a,b)=>a.class_no-b.class_no||a.student_no-b.student_no);
-    return '<section class="sheet"><h2>집중채움 특강 출석부: '+esc(c.grade)+'학년 '+esc(c.subject)+'</h2><p>'+esc(TIME_LABEL[c.time_slot])+' · 장소 '+esc(c.place||NO_PLACE)+' · 담당교사 '+esc(c.teacher||NO_TEACHER)+' · 확정 '+rows.length+'명</p>'
+    return '<section class="sheet"><h2>집중채움 특강 출석부: '+esc(c.grade)+'학년 '+esc(c.subject)+(levelOf(c)?' ('+esc(levelOf(c))+')':'')+'</h2><p>'+esc(TIME_LABEL[c.time_slot])+' · 장소 '+esc(c.place||NO_PLACE)+' · 담당교사 '+esc(c.teacher||NO_TEACHER)+' · 확정 '+rows.length+'명</p>'
       +'<table><thead><tr><th>순</th><th>반</th><th>번호</th><th>이름</th>'+SCHOOL_DAYS.map(d=>'<th>'+d+'</th>').join("")+'<th>비고</th></tr></thead><tbody>'
       +rows.map((a,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(a.class_no)+'</td><td>'+esc(a.student_no)+'</td><td>'+esc(a.student_name)+'</td>'+SCHOOL_DAYS.map(()=>'<td></td>').join("")+'<td></td></tr>').join("")+'</tbody></table></section>';
   }).join("");
@@ -1073,8 +1083,8 @@ async function setApproval(userId,approved){
   }catch(e){showMsg(e.message,"err");}
 }
 function downloadCsv(){
-  const rows=[["학년","과목","타임","강좌상태","장소","담당교사","학생학년","반","번호","이름","상태","대기순번","신청시각"]];
-  for(const a of rosterList())rows.push([a.course_grade,a.subject,TIME_LABEL[a.time_slot],courseStatusLabel(a),a.place,a.teacher,a.grade,a.class_no,a.student_no,a.student_name,statusLabel(a),a.waitlist_position||"",fmtDate(a.created_at)]);
+  const rows=[["학년","과목","타임","반성격","강좌상태","장소","담당교사","학생학년","반","번호","이름","상태","대기순번","신청시각"]];
+  for(const a of rosterList())rows.push([a.course_grade,a.subject,TIME_LABEL[a.time_slot],levelOf(a),courseStatusLabel(a),a.place,a.teacher,a.grade,a.class_no,a.student_no,a.student_name,statusLabel(a),a.waitlist_position||"",fmtDate(a.created_at)]);
   const csv="\ufeff"+rows.map(r=>r.map(v=>'"'+String(v==null?"":v).replace(/^(?=[=+\-@\t])/,"'").replace(/"/g,'""')+'"').join(",")).join("\r\n");
   const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
   const a=document.createElement("a");a.href=url;a.download="집중채움_특강_신청명단.csv";a.click();
