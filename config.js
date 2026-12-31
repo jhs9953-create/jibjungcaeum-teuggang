@@ -4,6 +4,6 @@
 // service_role 키나 secret 키는 절대 넣지 마세요.
 // 두 값이 비어 있으면 데모 모드로 열립니다.
 window.JIBJUNG_CONFIG = {
-  SUPABASE_URL: "",
-  SUPABASE_ANON_KEY: ""
+  SUPABASE_URL: "https://bxeiaepyonwfrmbvocyw.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_tAaKV4vpkeZxbLyCrVBwew_c1ne95Wk"
 };
