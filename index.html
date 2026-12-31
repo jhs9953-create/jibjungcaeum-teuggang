@@ -8,12 +8,12 @@
 <style>
   :root{--bg:#f4f7fb;--card:#fff;--text:#17233b;--muted:#64748b;--line:#dbe4f0;--blue:#2563eb;--blue-dark:#1d4ed8;--green:#15803d;--amber:#b45309;--red:#dc2626;--soft:#eaf1fe}
   *{box-sizing:border-box} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic",sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
-  header{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;padding:28px 18px 22px}
+  header{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;padding:14px 18px 12px}
   .wrap{max-width:1080px;margin:0 auto;padding:0 16px} header .wrap{padding:0}
-  h1{margin:0 0 6px;font-size:clamp(24px,4vw,36px);letter-spacing:-.02em} header p{margin:4px 0;color:#dbeafe}
+  h1{margin:0 0 6px;font-size:clamp(21px,3vw,26px);letter-spacing:-.02em} header p{margin:4px 0;color:#dbeafe}
   .badge{display:inline-block;padding:3px 10px;border-radius:999px;background:#facc15;color:#713f12;font-weight:700;font-size:13px;vertical-align:middle;margin-left:8px}
   .badge.live{background:#bbf7d0;color:#14532d}
-  main{padding:18px 0 48px} .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 2px 10px rgba(15,23,42,.04)}
+  main{padding-top:4px;padding-bottom:40px} .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 2px 10px rgba(15,23,42,.04)}
   h2{margin:0 0 12px;font-size:20px} h3{margin:18px 0 8px;font-size:16px}
   .notice{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:12px 14px;margin:12px 0}
   .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tabs button,.filter button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;color:var(--text)}
@@ -23,27 +23,14 @@
   .btn{border:0;border-radius:10px;padding:11px 18px;background:var(--blue);color:#fff;font-weight:800;cursor:pointer;font-size:15px}.btn:hover{background:var(--blue-dark)}
   .btn.secondary{background:#e2e8f0;color:var(--text)} .btn.danger{background:var(--red)} .btn.small{padding:7px 12px;font-size:14px} .btn:disabled{background:#94a3b8;cursor:not-allowed}
   .filter{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
-  .courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
-  .time-section{grid-column:1/-1;border-radius:12px;padding:12px 16px;font-size:19px;font-weight:900;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-  .time-section.time-a{background:#dbeafe;color:#1e3a8a;border:2px solid #2563eb}
-  .time-section.time-b{background:#ffedd5;color:#7c2d12;border:2px solid #ea580c;margin-top:10px}
-  .course{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;display:flex;flex-direction:column;gap:7px}
-  .course.time-a{border-top:7px solid #2563eb;background:#eff6ff}
-  .course.time-b{border-top:7px solid #ea580c;background:#fff7ed}
-  .course.time-b .btn{background:#ea580c}.course.time-b .btn:hover{background:#c2410c}.course.time-b .btn:disabled{background:#94a3b8}
-  .time-badge{align-self:flex-start;border-radius:999px;padding:3px 11px;font-weight:900;font-size:14px;color:#fff}
-  .time-a .time-badge{background:#2563eb}.time-b .time-badge{background:#ea580c}
-  .course h3{margin:0;font-size:19px}.meta{color:var(--muted);font-size:14px}.seat{font-weight:800}.seat.ok{color:var(--green)}.seat.wait{color:var(--amber)}.seat.full{color:var(--red)}
-  .course .btn{margin-top:auto;width:100%}
   .msg{display:none;border-radius:12px;padding:12px 14px;margin:12px 0;font-weight:700}.msg.show{display:block}.msg.ok{background:#dcfce7;color:#14532d}.msg.err{background:#fee2e2;color:#7f1d1d}.msg.info{background:var(--soft);color:#1e3a8a}
   .row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>*{flex:1 1 180px}.row .btn{flex:0 0 auto}
   table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}th{background:#f8fafc}
   .table-wrap{overflow-x:auto}.muted{color:var(--muted)}.hidden{display:none!important}.status-confirmed{color:var(--green);font-weight:800}.status-waitlist{color:var(--amber);font-weight:800}.status-cancelled_closed{color:var(--red);font-weight:900}
-  .phase-banner{background:#eef2ff;border:2px solid #6366f1;border-radius:12px;padding:13px 15px;margin:12px 0}
-  .phase-banner strong{font-size:17px}.phase-banner .phase-detail{display:block;margin-top:4px;color:#3730a3}
-  .course.closed{opacity:.72;background:#f1f5f9!important;border-top:7px solid #64748b}
-  .course .course-state{display:inline-block;border-radius:999px;padding:3px 11px;font-weight:900;font-size:14px;background:#e2e8f0;color:#334155}
-  .course .course-state.open{background:#dcfce7;color:#14532d}.course .course-state.closed{background:#fee2e2;color:#7f1d1d}
+  .phase-banner{background:#eef2ff;border:1px solid #a5b4fc;border-radius:10px;padding:8px 14px;margin:10px 0;font-size:15px}
+  .phase-banner .phase-detail{margin-left:8px;color:#3730a3}
+  .course-state{display:inline-block;border-radius:999px;padding:3px 11px;font-weight:900;font-size:14px;background:#e2e8f0;color:#334155}
+  .course-state.open{background:#dcfce7;color:#14532d}.course-state.closed{background:#fee2e2;color:#7f1d1d}
   .btn-reason{font-size:13px;color:var(--muted);font-weight:700}
   .criterion-ok{color:var(--green);font-weight:900}.criterion-close{color:var(--red);font-weight:900}.criterion-warn{color:var(--amber);font-weight:900}
   .my-item{border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}.my-item .row{margin-top:10px}
@@ -52,10 +39,34 @@
   .syllabus h4{margin:10px 0 3px;font-size:14px}.syllabus h4:first-child{margin-top:0}
   .syllabus p{margin:0;white-space:pre-wrap;word-break:break-word}
   footer{color:var(--muted);font-size:13px;padding:0 0 30px}
+  /* 학생 신청 화면 */
+  #studentPanel{padding:12px 16px;margin:10px 0}.tabs{margin:10px 0}#tab-apply .panel{padding:12px 16px;margin:10px 0}
+  .s-form{display:grid;grid-template-columns:96px 72px 72px 150px 180px;gap:10px}
+  .s-form label{font-size:13px;margin-bottom:2px}.s-form input,.s-form select{padding:6px 9px;height:38px;border-radius:8px}
+  .s-hint{font-size:13px;margin:7px 0 0}
+  .s-head{display:flex;gap:4px 12px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}.s-head h2{margin:0;font-size:18px}.s-head .muted{font-size:14px}
+  .timetable{table-layout:fixed}.timetable th,.timetable td{border:1px solid var(--line);vertical-align:middle;padding:6px 10px}
+  .timetable thead th{text-align:center;font-size:15px}.timetable thead th small{font-weight:400;font-size:13px;margin-left:6px}
+  .timetable .c-sub{width:64px;text-align:center;font-size:16px}
+  .timetable thead .time-a{background:#dbeafe;color:#1e3a8a}.timetable thead .time-b{background:#ffedd5;color:#7c2d12}
+  .timetable td.closed{background:#f1f5f9}
+  .slot{display:flex;align-items:center;gap:8px}.slot-info{flex:1;min-width:0;line-height:1.35}.slot-info small{display:block;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+  .seat{font-weight:800}.seat.ok{color:var(--green)}.seat.wait{color:var(--amber)}.seat.full{color:var(--red)}
+  .slot .btn{padding:8px 12px;font-size:14px;white-space:nowrap}.timetable .time-b .btn:not(.secondary):not(:disabled){background:#c2410c}
+  dialog{border:0;border-radius:16px;padding:18px;width:min(640px,calc(100vw - 32px));max-height:85vh;box-shadow:0 12px 50px rgba(15,23,42,.35);color:var(--text)}dialog::backdrop{background:rgba(15,23,42,.45)}dialog .syllabus{margin-top:12px}
+  @media(max-width:640px){
+    header{padding:10px 16px 8px}header p{font-size:13px}.phase-banner{padding:6px 12px;font-size:14px}main .tabs button{line-height:1.25}
+    #studentPanel,#tab-apply .panel{padding:10px 12px}.timetable td .btn{padding-top:6px;padding-bottom:6px}
+    .s-form{grid-template-columns:repeat(6,1fr);gap:8px}.s-form>*{grid-column:span 2}.s-form>:nth-child(n+4){grid-column:span 3}
+    .timetable .c-sub{width:42px;padding:4px 2px;font-size:14px}.timetable th,.timetable td{padding:6px}.timetable thead th small{display:block;margin:0;font-size:12px}
+    .slot{flex-direction:column;align-items:stretch;gap:5px}.slot-info{text-align:center;font-size:14px}.slot-btns{display:flex;gap:4px}.slot .btn{flex:1;padding:8px 2px;font-size:13px}
+    .phase-banner .phase-detail{display:block;margin:0}.tabs{gap:6px}.tabs button{padding:8px 6px;font-size:13px}
+  }
+  .slot-btns{display:flex;gap:6px}
   /* 교사 화면 */
   body.teacher-mode .student-only{display:none}
   body.teacher-mode header{padding:14px 18px}body.teacher-mode header p{display:none}body.teacher-mode h1{font-size:22px;margin:0}
-  body.teacher-mode .msg.show{position:fixed;left:16px;right:16px;bottom:16px;max-width:640px;margin:0 auto;z-index:50;box-shadow:0 8px 28px rgba(15,23,42,.25)}
+  .msg.show{cursor:pointer;position:fixed;left:16px;right:16px;bottom:16px;max-width:640px;margin:0 auto;z-index:50;box-shadow:0 8px 28px rgba(15,23,42,.25)}
   .t-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.t-head h2{margin:0}
   .t-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
   .t-nav{display:flex;gap:4px;margin-top:14px;border-bottom:2px solid var(--line);overflow-x:auto}
@@ -88,26 +99,18 @@
     .sheet th,.sheet td{border:1px solid #333;text-align:center;padding:7px 4px;font-size:13px}.sheet th{background:#fff}
   }
   @media(max-width:800px){.editor{grid-template-columns:1fr}.course-list{max-height:220px}}
-  @media(max-width:640px){.panel{padding:14px}.courses{grid-template-columns:1fr}.tabs button{flex:1}}
+  @media(max-width:640px){.panel{padding:14px}.tabs button{flex:1}}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
     <h1>방학 중 집중채움 특강 신청<span id="modeBadge" class="badge">확인 중</span></h1>
-    <p>경구중학교 · 1~3학년 · 국어·영어·수학·역사·과학</p>
-    <p>운영 기간 2027.2.15(월)~2.24(수) · 신청하면 기간 전체 수강입니다.</p>
-    <p>A타임 09:00~10:40 · B타임 10:50~12:30</p>
+    <p>경구중학교 1~3학년 · 운영 기간 2027.2.15(월)~2.24(수), 기간 전체 수강</p>
   </div>
 </header>
 <main class="wrap">
-  <div class="notice student-only">
-    <strong>1차 신청 2026.12.31(목)~2027.1.15(금)</strong> · 한 학생 최대 2과목 · 강좌마다 정원 6명, 대기 2명<br>
-    <strong>폐강 기준: 확정 인원 3명 이상 개설, 2명 이하 폐강</strong> (합반 등 예외는 교사가 개설 확정할 수 있습니다.)<br>
-    2027.1.16~1.17 개설·폐강 확정 · <strong>1.18~1.20 폐강 학생 조정기간</strong> · 1.21 최종 확정<br>
-    개설 확정된 강좌는 조정기간 취소로 3명 미만이 돼도 다시 폐강하지 않습니다. 장소와 담당교사는 추후 안내합니다.
-    <span id="demoNotice" class="hidden"><br><strong>데모 모드:</strong> 신청 내용은 이 브라우저 안에서만 동작하고 새로고침하면 초기화됩니다.</span>
-  </div>
+  <p id="demoNotice" class="student-only muted hidden"><strong>데모 모드:</strong> 신청 내용은 이 브라우저 안에서만 동작하고 새로고침하면 초기화됩니다.</p>
   <div id="phaseBanner" class="phase-banner student-only" role="status"></div>
   <div class="panel hidden" id="demoPhasePanel">
     <h2>데모 전용 단계 선택</h2>
@@ -131,29 +134,29 @@
     <button type="button" data-tab="teacher">교사 관리자</button>
   </nav>
 
+  <div class="panel student-only" id="studentPanel">
+    <div class="s-form">
+      <div><label for="grade">학년</label><select id="grade"><option value="1">1학년</option><option value="2">2학년</option><option value="3">3학년</option></select></div>
+      <div><label for="classNo">반</label><input id="classNo" type="number" min="1" max="30" inputmode="numeric" autocomplete="off"></div>
+      <div><label for="studentNo">번호</label><input id="studentNo" type="number" min="1" max="50" inputmode="numeric" autocomplete="off"></div>
+      <div><label for="studentName">이름</label><input id="studentName" type="text" autocomplete="off"></div>
+      <div><label for="studentPassword">비밀번호</label><input id="studentPassword" type="password" inputmode="numeric" autocomplete="off" placeholder="숫자 4자리 이상" aria-describedby="pwHint"></div>
+    </div>
+    <p class="muted s-hint" id="pwHint">비밀번호는 직접 정하고 꼭 기억하세요. 조회·변경·취소할 때 필요합니다. 잊으면 담임선생님께 말씀해 주세요.</p>
+  </div>
+
   <section id="tab-apply">
     <div class="panel">
-      <h2>1. 학생 정보 입력</h2>
-      <p class="muted">학년·반·번호·이름과 본인확인 비밀번호만 받습니다. 전화번호는 받지 않습니다. 비밀번호는 숫자 4자리 이상으로 정하고, 조회·수정·취소할 때 같은 비밀번호를 입력하세요. 잊어버리면 담임선생님께 말씀해 주세요.</p>
-      <div class="grid">
-        <div><label for="grade">학년</label><select id="grade"><option value="1">1학년</option><option value="2">2학년</option><option value="3">3학년</option></select></div>
-        <div><label for="classNo">반</label><input id="classNo" type="number" min="1" max="30" inputmode="numeric" autocomplete="off"></div>
-        <div><label for="studentNo">번호</label><input id="studentNo" type="number" min="1" max="50" inputmode="numeric" autocomplete="off"></div>
-        <div><label for="studentName">이름</label><input id="studentName" type="text" autocomplete="off"></div>
-        <div><label for="studentPassword">본인확인 비밀번호 (숫자 4자리 이상)</label><input id="studentPassword" type="password" inputmode="numeric" autocomplete="off"></div>
-      </div>
-    </div>
-    <div class="panel">
-      <h2>2. 강좌 선택</h2>
-      <p class="muted" id="ownGradeNote">자기 학년 개설반만 표시됩니다. 같은 과목과 같은 타임은 중복 신청할 수 없습니다.</p>
-      <div id="courseGrid" class="courses">강좌를 불러오는 중입니다.</div>
+      <div class="s-head"><h2 id="courseTitle">강좌 선택</h2><span class="muted" id="ownGradeNote"></span></div>
+      <div id="applyLock" class="notice hidden"></div>
+      <div id="courseGrid">강좌를 불러오는 중입니다.</div>
     </div>
   </section>
 
   <section id="tab-mine" class="hidden">
     <div class="panel">
       <h2>내 신청 조회·수정·취소</h2>
-      <p class="muted">신청 탭의 학생 정보와 신청할 때 정한 본인확인 비밀번호를 입력한 뒤 조회하세요. 1차 신청기간에는 자유롭게 수정·취소할 수 있고, 조정기간(2027.1.18~1.20)에는 폐강 강좌를 신청했던 학생만 다른 개설 강좌로 변경·추가 신청하거나 남은 신청까지 취소할 수 있습니다.</p>
+      <p class="muted">위 칸에 학생 정보와 신청할 때 정한 비밀번호를 넣고 조회하세요. 1차 신청기간에는 자유롭게 수정·취소할 수 있고, 조정기간(2027.1.18~1.20)에는 폐강 강좌를 신청했던 학생만 다른 개설 강좌로 변경·추가 신청하거나 남은 신청까지 취소할 수 있습니다.</p>
       <button type="button" class="btn" id="lookupBtn">내 신청 조회</button>
       <div id="myList" style="margin-top:14px"></div>
     </div>
@@ -311,6 +314,7 @@
 </main>
 <footer class="wrap">경구중학교 방학 중 집중채움 특강 신청 · 수집 정보는 학년·반·번호·이름과 본인확인 비밀번호 해시뿐입니다.</footer>
 
+<dialog id="syllabusDialog" aria-labelledby="syllabusTitle"><div class="t-head"><h2 id="syllabusTitle"></h2><button type="button" class="btn secondary small" id="syllabusClose">닫기</button></div><div id="syllabusBody" class="syllabus"></div></dialog>
 <div id="printArea"></div>
 <script src="config.js"></script>
 <script>
@@ -545,8 +549,7 @@ function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,ch=>({"&":"&amp;"
 function showMsg(text,type){
   const el=$("message"); el.textContent=text; el.className="msg show "+(type||"info");
   clearTimeout(msgTimer);
-  if(document.body.classList.contains("teacher-mode")){if(type!=="err")msgTimer=setTimeout(()=>{el.className="msg";},5000);}
-  else el.scrollIntoView({behavior:"smooth",block:"nearest"});
+  msgTimer=setTimeout(()=>{el.className="msg";},type==="err"?12000:6000);
 }
 function courseLabel(c){return c.grade+"학년 "+c.subject+" · "+TIME_LABEL[c.time_slot];}
 function statusLabel(a){
@@ -564,14 +567,14 @@ function currentPhase(){return DEMO?demoState.phase:phaseAt(new Date());}
 function renderPhaseBanner(){
   const phase=currentPhase();
   const detail={
-    before:"1차 신청은 2026.12.31(목)에 시작합니다. 폐강 기준은 확정 인원 3명 이상 개설, 2명 이하 폐강입니다.",
-    apply:"2026.12.31(목)~2027.1.15(금) 신청·변경·취소가 자유롭습니다. 확정 인원 3명 미만 강좌는 폐강될 수 있습니다.",
-    decision:"2027.1.16~1.17은 교사가 개설·폐강을 확정하는 기간입니다. 학생은 조회만 가능합니다.",
-    adjustment:"2027.1.18~1.20 조정기간입니다. 폐강 강좌를 신청했던 학생만 다른 개설 확정 강좌로 변경·추가 신청하거나 남은 신청까지 취소할 수 있습니다.",
-    final:"2027.1.21부터 최종 확정입니다. 학생 신청·변경·취소는 마감됐고 조회만 가능합니다."
+    before:"1차 신청은 2026.12.31(목)에 시작합니다.",
+    apply:"1.15(금)까지 신청·변경·취소할 수 있습니다. 확정 2명 이하 강좌는 폐강될 수 있습니다.",
+    decision:"1.16~1.17은 교사가 개설·폐강을 확정하는 기간입니다. 학생은 조회만 가능합니다.",
+    adjustment:"1.18~1.20에는 폐강 강좌를 신청했던 학생만 다른 개설 강좌로 바꾸거나 취소할 수 있습니다.",
+    final:"신청·변경·취소가 마감됐습니다. 조회만 가능합니다."
   }[phase];
-  $("phaseBanner").innerHTML="<strong>현재 단계: "+esc(PHASE_LABEL[phase])+"</strong>"
-    +'<span class="phase-detail">'+esc(detail)+' 개설 확정 강좌는 조정기간 취소로 3명 미만이 돼도 다시 폐강하지 않습니다.</span>';
+  $("phaseBanner").innerHTML="<strong>"+esc(PHASE_LABEL[phase])+"</strong>"
+    +'<span class="phase-detail">'+esc(detail)+'</span>';
 }
 function fmtDate(v){const d=new Date(v);return isNaN(d)?"":d.toLocaleString("ko-KR",{timeZone:"Asia/Seoul",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"});}
 
@@ -634,47 +637,41 @@ function syllabusHtml(c){
     .map(([label,v])=>'<h4>'+esc(label)+'</h4><p>'+esc(v)+'</p>').join("");
 }
 function renderCourses(){
-  const ownGrade=Number($("grade").value);
-  const phase=currentPhase();
-  $("ownGradeNote").textContent=ownGrade+"학년 개설반만 표시됩니다. 자기 학년 강좌만 신청할 수 있고, 같은 과목과 같은 타임은 중복 신청할 수 없습니다.";
-  const list=courses.filter(c=>c.grade===ownGrade);
-  const card=c=>{
+  const ownGrade=Number($("grade").value), phase=currentPhase();
+  $("courseTitle").textContent=ownGrade+"학년 강좌 선택";
+  $("ownGradeNote").textContent="최대 2과목 · 같은 과목이나 같은 타임은 하나만 · 정원 6명, 대기 2명";
+  const lock=phase==="apply"?"":phase==="adjustment"
+    ?(myAdjustmentRight===null?"조정기간입니다. ‘내 신청 조회·수정·취소’에서 먼저 조회하면 신청할 수 있는지 확인됩니다."
+      :!myAdjustmentRight?"폐강 강좌를 신청했던 학생만 조정기간에 신청할 수 있습니다.":"개설 확정된 강좌만 신청할 수 있습니다.")
+    :phase==="decision"?"확정 작업기간에는 조회만 가능합니다.":phase==="final"?"최종 확정되어 신청이 마감됐습니다.":"아직 신청기간이 아닙니다.";
+  $("applyLock").textContent=lock; $("applyLock").classList.toggle("hidden",!lock);
+  const cell=(subject,slot)=>{
+    const c=courses.find(x=>x.grade===ownGrade&&x.subject===subject&&x.time_slot===slot);
+    if(!c)return '<td class="muted">-</td>';
     const confirmed=Number(c.confirmed_count||0), wait=Number(c.waitlist_count||0);
-    const left=Math.max(0,6-confirmed), waitLeft=Math.max(0,2-wait);
-    let seat,cls,btn,disabled="",reason="";
-    if(c.course_status==="closed"){seat="폐강된 강좌입니다";cls="full";btn="폐강";disabled="disabled";reason="폐강 강좌는 신청할 수 없습니다.";}
-    else if(left>0){seat="확정 "+confirmed+"/6명 · 남은 자리 "+left+"석";cls="ok";btn="신청하기";}
-    else if(waitLeft>0){seat="정원 마감 · 대기 "+wait+"/2명 · 대기 가능";cls="wait";btn="대기 신청하기";}
-    else{seat="정원과 대기 모두 마감";cls="full";btn="마감";disabled="disabled";}
-    if(!disabled&&phase!=="apply"){
-      if(phase==="adjustment"){
-        if(c.course_status!=="open"){disabled="disabled";btn="신청 불가";reason="조정기간에는 개설 확정 강좌만 신청할 수 있습니다.";}
-        else if(myAdjustmentRight===null){disabled="disabled";reason="내 신청을 조회해 조정권을 확인한 뒤 신청할 수 있습니다.";}
-        else if(!myAdjustmentRight){disabled="disabled";reason="폐강 강좌를 신청했던 학생만 조정기간에 신청할 수 있습니다.";}
-      }else{
-        disabled="disabled";
-        reason=phase==="decision"?"확정 작업기간에는 조회만 가능합니다."
-          :phase==="final"?"최종 확정되어 신청이 마감됐습니다.":"아직 신청기간이 아닙니다.";
-      }
-    }
-    return '<article class="course time-'+esc(String(c.time_slot).toLowerCase())+(c.course_status==="closed"?" closed":"")+'">'
-      +'<span class="time-badge">'+esc(TIME_LABEL[c.time_slot])+'</span>'
-      +'<span class="course-state '+esc(c.course_status||"pending")+'">'+esc(courseStatusLabel(c))+'</span>'
-      +'<h3>'+esc(c.grade)+'학년 '+esc(c.subject)+'</h3>'
-      +'<div class="meta">2027.2.15(월)~2.24(수) 기간 전체 수강</div>'
-      +'<div class="meta">장소 '+esc(c.place||"추후 안내")+' · 담당교사 '+esc(c.teacher||"추후 입력")+'</div>'
-      +'<div class="seat '+cls+'">'+esc(seat)+'</div>'
-      +'<button type="button" class="btn secondary" data-syllabus="'+esc(c.id)+'">강의계획서 보기</button>'
-      +'<div class="syllabus hidden" id="syllabus-'+esc(c.id)+'">'+syllabusHtml(c)+'</div>'
-      +'<button type="button" class="btn" data-apply="'+esc(c.id)+'" '+disabled+'>'+esc(btn)+'</button>'
-      +(reason?'<div class="btn-reason">'+esc(reason)+'</div>':"")
-      +'</article>';
+    const left=Math.max(0,6-confirmed), closed=c.course_status==="closed";
+    let seat,cls,btn,off=false;
+    if(closed){seat="폐강";cls="full";btn="폐강";off=true;}
+    else if(left>0){seat=left+"자리 남음";cls="ok";btn="신청";}
+    else if(wait<2){seat="대기 가능 ("+wait+"/2)";cls="wait";btn="대기 신청";}
+    else{seat="마감";cls="full";btn="마감";off=true;}
+    if(phase!=="apply"&&!(phase==="adjustment"&&myAdjustmentRight&&c.course_status==="open"))off=true;
+    const extra=[c.course_status==="open"?"개설 확정":"",hasTeacher(c)?c.teacher+" 선생님":"",hasPlace(c)?c.place:""].filter(Boolean).join(" · ");
+    const name=c.grade+"학년 "+c.subject+" "+c.time_slot+"타임 ";
+    return '<td class="time-'+slot.toLowerCase()+(closed?" closed":"")+'"><div class="slot"><div class="slot-info"><span class="seat '+cls+'">'+esc(seat)+'</span>'+(extra?'<small>'+esc(extra)+'</small>':'')+'</div>'
+      +'<div class="slot-btns"><button type="button" class="btn secondary" data-syllabus="'+esc(c.id)+'" aria-label="'+esc(name)+'계획서 보기">계획서</button>'
+      +'<button type="button" class="btn" data-apply="'+esc(c.id)+'" aria-label="'+esc(name+btn)+'" '+(off?"disabled":"")+'>'+esc(btn)+'</button></div></div></td>';
   };
-  const section=(slot,title,time)=>'<div class="time-section time-'+slot.toLowerCase()+'"><span>'+title+'</span><span>'+time+'</span></div>'
-    +list.filter(c=>c.time_slot===slot).map(card).join("");
-  $("courseGrid").innerHTML=list.length
-    ?section("A","A타임","09:00~10:40")+section("B","B타임","10:50~12:30")
+  $("courseGrid").innerHTML=courses.some(c=>c.grade===ownGrade)
+    ?'<table class="timetable"><thead><tr><th class="c-sub">과목</th><th class="time-a">A타임<small>09:00~10:40</small></th><th class="time-b">B타임<small>10:50~12:30</small></th></tr></thead><tbody>'
+      +SUBJECTS.map(([s])=>'<tr><th class="c-sub">'+s+'</th>'+cell(s,"A")+cell(s,"B")+'</tr>').join("")+'</tbody></table>'
     :'<p class="muted">표시할 강좌가 없습니다.</p>';
+}
+function openSyllabus(id){
+  const c=courses.find(x=>x.id===id); if(!c)return;
+  $("syllabusTitle").textContent=courseLabel(c);
+  $("syllabusBody").innerHTML='<p class="muted">장소 '+esc(c.place||NO_PLACE)+' · 담당교사 '+esc(c.teacher||NO_TEACHER)+'</p>'+syllabusHtml(c);
+  $("syllabusDialog").showModal();
 }
 function renderCourseSelects(){
   const options=courses.map(c=>'<option value="'+esc(c.id)+'">'+esc(courseLabel(c))+'</option>').join("");
@@ -1095,15 +1092,14 @@ document.querySelectorAll("[data-tab]").forEach(btn=>btn.addEventListener("click
 }));
 $("grade").addEventListener("change",()=>{myAdjustmentRight=null;renderCourses();});
 for(const id of ["classNo","studentNo","studentName","studentPassword"])
-  $(id).addEventListener("change",()=>{myAdjustmentRight=null;renderCourses();});
+  $(id).addEventListener("change",()=>{
+    myAdjustmentRight=null;
+    // 신청기간에 표를 다시 그리면 입력 직후 누른 신청 버튼이 무시되므로 조정기간에만 다시 그립니다.
+    if(currentPhase()==="adjustment")renderCourses();
+  });
 $("courseGrid").addEventListener("click",e=>{
   const syllabusBtn=e.target.closest("[data-syllabus]");
-  if(syllabusBtn){
-    const box=$("syllabus-"+syllabusBtn.dataset.syllabus);
-    if(box){box.classList.toggle("hidden");
-      syllabusBtn.textContent=box.classList.contains("hidden")?"강의계획서 보기":"강의계획서 닫기";}
-    return;
-  }
+  if(syllabusBtn){openSyllabus(syllabusBtn.dataset.syllabus);return;}
   const b=e.target.closest("[data-apply]");if(b)applyCourse(b.dataset.apply);
 });
 $("demoPhase").addEventListener("change",async e=>{
@@ -1118,6 +1114,9 @@ $("teacherCourseBody").addEventListener("click",e=>{
   if(close)setCourseStatus(close.dataset.courseClose,"closed");
 });
 $("lookupBtn").addEventListener("click",lookupMine);
+$("syllabusClose").addEventListener("click",()=>$("syllabusDialog").close());
+$("syllabusDialog").addEventListener("click",e=>{if(e.target===$("syllabusDialog"))$("syllabusDialog").close();});
+$("message").addEventListener("click",()=>{$("message").className="msg";});
 $("myList").addEventListener("click",e=>{
   const cancel=e.target.closest("[data-cancel]"), change=e.target.closest("[data-change]");
   if(cancel)cancelMine(cancel.dataset.cancel);
